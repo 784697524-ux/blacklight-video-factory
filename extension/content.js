@@ -4,7 +4,7 @@ const clean=s=>String(s??"").trim().replace(/\s+/g," ");
 const visible=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=="hidden"&&getComputedStyle(e).display!=="none";
 const all=(s,root=document)=>[...root.querySelectorAll(s)];
 const only=(s,{hidden=false}={})=>{const a=all(s).filter(e=>!e.disabled&&(hidden||visible(e)));if(a.length!==1)throw Error("控件必须唯一: "+s+" 实际 "+a.length);return a[0]};
-const val=e=>clean("value" in e&&e.type!=="file"?e.value:e.innerText??e.textContent);
+const val=e=>clean(["INPUT","TEXTAREA","SELECT"].includes(e.tagName)&&e.type!=="file"?e.value:e.innerText??e.textContent);
 const checked=e=>e.checked===true||e.getAttribute("aria-checked")==="true"||e.getAttribute("aria-selected")==="true";
 const read=(s,kind,expected)=>{const e=only(s,{hidden:kind==="fileName"});const a=val(e);switch(kind){case"present":return true;case"checked":return checked(e);case"equals":return a===clean(expected);case"contains":return a.includes(clean(expected));case"allTags":return expected.every(x=>a.includes(x));case"fileName":return e.files?.[0]?.name===expected;default:throw Error("未知回读类型")}};
 function setText(e,v){if(e.matches("input,textarea")){const proto=e.matches("textarea")?HTMLTextAreaElement.prototype:HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(proto,"value").set.call(e,v)}else if(e.isContentEditable){e.focus();e.replaceChildren(document.createTextNode(v))}else throw Error("元素不可编辑");e.dispatchEvent(new InputEvent("input",{bubbles:true,inputType:"insertText",data:v}));e.dispatchEvent(new Event("change",{bubbles:true}));if(val(e)!==clean(v))throw Error("填表即时回读失败")}

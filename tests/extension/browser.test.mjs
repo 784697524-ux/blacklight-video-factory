@@ -28,9 +28,9 @@ try{
  for(const b of await panel.locator(".target input").all())await b.check();await panel.locator("#confirm").check();
  const initial=ctx.pages().length;
  await panel.locator("#inspect").click();await panel.waitForFunction(()=>document.querySelector("#log").textContent.includes("B站：账号匹配"),null,{timeout:30000});
- await panel.locator("#prepare").click();await panel.waitForFunction(()=>document.querySelector("#log").textContent.includes("B站 已准备"),null,{timeout:60000});
+ await panel.locator("#prepare").click();await panel.waitForFunction(()=>{const v=document.querySelector("#log").textContent;return v.includes("B站 已准备")||v.includes("停止：")},null,{timeout:60000});assert((await panel.locator("#log").textContent()).includes("B站 已准备"),"真实 Fixture 准备未完成");
  for(const [k,p] of Object.entries(platformPages))assert.equal(await p.locator("body").getAttribute("data-clicked"),null,k+" prepared must never submit");
- await panel.locator("#submit").click();await panel.waitForFunction(()=>document.querySelector("#log").textContent.includes("B站 已点击一次"),null,{timeout:30000});
+ await panel.locator("#submit").click();await panel.waitForFunction(()=>{const v=document.querySelector("#log").textContent;return v.includes("B站 已点击一次")||v.includes("停止：")},null,{timeout:30000});assert((await panel.locator("#log").textContent()).includes("B站 已点击一次"),"真实 Fixture 提交未完成");
  for(const k of Object.keys(PLATFORMS))assert.equal(await platformPages[k].locator("body").getAttribute("data-clicked"),"1");
  await panel.locator("#submit").click();await panel.waitForFunction(()=>document.querySelector("#log").textContent.includes("已尝试提交"),null,{timeout:30000});
  for(const k of Object.keys(PLATFORMS))assert.equal(await platformPages[k].locator("body").getAttribute("data-clicked"),"1");
