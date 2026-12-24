@@ -1,0 +1,36 @@
+# 黑灯短视频工厂 · Blacklight Video Factory v0.3.0
+从已有商品/排名到可验证短视频交付与发布的 **智能体 Skill + Python 协调器**。根据 2026 年 12 月实际本地生活试产、爆款改编、映序生成和精确团购发布复盘重新整理，适合多商家复用。与之前的 v0.2 相比，支持跨账号运行、精确时刻停售、实际参考音频绑定、发布精确 SKU、超时状态恢复及 SQLite 原子防重。
+
+## 目录
+- START_HERE.md：小白直接交接指令
+- AGENTS.md + skill/blacklight-video-factory/SKILL.md：Codex/Dot 可直接遵循的任务入口与阶段
+- factory.py：Python 标准库协调器，SQLite事务、SHA链、排序及筛选、工单状态校验、成本和权限门禁
+- host_bridge.py：输出下一步当前宿主工具调用计划（不偷偷调用在线接口）
+- media_qc.py：ffprobe、解码、文件哈希、AI 元数据存在检查；不假装视觉或音色已验收
+- demo.py、examples/、tests/：全虚构16阶段演练、46项测试、样例、真实运行结果
+- docs/：业务SOP、映序/发布接口映射、真实案例复盘、接入契约及排障说明
+
+## 低代码调用
+```bash
+python factory.py demo --directory work/demo
+python factory.py rank examples/ranking.mock.json --date 2030-01-01 --scope 演示范围 --top 20 --at 2030-01-01T10:00:00+08:00 --min-days 10 --exclude 1880000000000004
+python factory.py --db work/factory.sqlite init --product-id 1880000000000001 --account "本人测试账号" --creative-version v1 --date 2030-01-01
+python factory.py --db work/factory.sqlite status <task_id>
+python factory.py --db work/factory.sqlite dispatch <task_id>
+python factory.py --db work/factory.sqlite record <task_id> product work/receipts/product.json
+python factory.py --db work/factory.sqlite next <task_id>
+python media_qc.py work/video.mp4 --expected 24 --ratio 9:16 --decode
+```
+实际任务中的所有商品ID/账户/日期由宿主根据已核实资料填入。演练数据不能用作真实商品。注意全局 `--db` 在子命令前；整批共用同一数据库，任务工作目录不同。每个商品+账号+创意版本唯一。数据库哈希可检出意外改动；它不是数字签名或防篡改公证。
+
+### 如何让黑灯工厂运行
+- **人工/半工程模式**：宿主执行只读查询、文案、导演、真实程序/浏览器操作，Python状态机决定下一步，只有明确授权后写入意图并提交一次。凭据不进入工单。
+- **生产模式**：将已授权连接器/官方 API 封装成自己的适配器，为宿主提供实质工具回执。代码 `host_bridge.py` 给出调用意图，须用当前 connector Schema 映射；不提供虚构平台私有接口，不携带真实 Key。
+- **定时黑灯**：所有者另行明确任务周期、预算上限、发布及例外规则，才由各自 Dot 建立自动化。默认关闭；可设置排队巡检，状态不明只查询原单。单品外部付费和发布不能仅凭配置的一个布尔值通过，必须持有具体授权。已有任务停止指令优先，不复活他人计划。
+
+### 本版范围与限制
+经过本地离线演练和自动测试；真实选品、生成、发布流程对应既有已实战验证路径，但本包本次未拿其他商家账户实测登录/扣积分/公开发布。生产入口需要自己的连接器、账号权限/素材授权、网络与实际平台允许。符合同一稿锁、正式报价、授权再调用，不对任意平台版本保证固定字段。当前 Python 核心采用单批一工单，HappyWan适用24–45秒等短视频；多批项目须按映序累计预算并为每批独立记录、对齐接缝、合并校验，不能把总价当某批单价；接口适配详见 docs。默认仅抖音；B站、快手等需要独立平台适配、独立账号及发布授权。
+
+分发包全部采用虚构测试数据；无真实商家销量、账号、密码、Token、Cookie、模型服务令牌和源视频。仅供有权限账户与合法素材使用。
+
+已制历史自动过滤：运行 python factory.py --db work/factory.sqlite history --account "本人实际账号" 查询已完成生成/发布记录；rank 加 --exclude-made-account "本人实际账号" 可自动排除已完成生成的SKU。导入旧历史须由宿主真实核验，不伪造旧收据。
