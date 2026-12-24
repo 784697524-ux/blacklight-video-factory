@@ -1,3 +1,6 @@
+> **v0.4 Beta · 浏览器端四平台整合**：新增无需 Python、Node、OpenCLI 的 Chrome 扩展；与既有 v0.3 视频工厂并存。
+> [扩展安装及使用](extension/README.md) · [历史仓库整合与测试实录](docs/integration/REVIEW-v0.4.md) · [三套完整历史源码](legacy/README.md)。当前已通过离线模拟测试，在线发布及 Chrome 实机尚待逐端校准验证。
+
 # 黑灯短视频工厂 · Blacklight Video Factory v0.3.0
 从已有商品/排名到可验证短视频交付与发布的 **智能体 Skill + Python 协调器**。根据 2026 年 12 月实际本地生活试产、爆款改编、映序生成和精确团购发布复盘重新整理，适合多商家复用。与之前的 v0.2 相比，支持跨账号运行、精确时刻停售、实际参考音频绑定、发布精确 SKU、超时状态恢复及 SQLite 原子防重。
 

@@ -1,0 +1,9 @@
+[submodule "legacy/automa-flow"]
+ path = legacy/automa-flow
+ url = https://github.com/784697524-ux/automa-flow.git
+[submodule "legacy/douyin-groupbuy-publisher"]
+ path = legacy/douyin-groupbuy-publisher
+ url = https://github.com/784697524-ux/douyin-groupbuy-publisher.git
+[submodule "legacy/social-media-auto-publish"]
+ path = legacy/social-media-auto-publish
+ url = https://github.com/784697524-ux/social-media-auto-publish.git

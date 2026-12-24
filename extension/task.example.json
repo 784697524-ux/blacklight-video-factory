@@ -1,0 +1,8 @@
+{
+  "title":"演示促销文案",
+  "description":"仅供离线验收，不是真实商品或广告。",
+  "tags":["团购演示","测试"],
+  "aiGenerated":true,
+  "category":"知识",
+  "promotion":{"mode":"product","id":"0000000000000000","name":"虚构测试券"}
+}

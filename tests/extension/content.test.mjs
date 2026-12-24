@@ -1,0 +1,33 @@
+import test from "node:test";import assert from "node:assert/strict";import vm from "node:vm";import {readFileSync} from "node:fs";import {PLATFORMS} from "../../extension/core.js";
+const script=readFileSync(new URL("../../extension/content.js",import.meta.url),"utf8");
+function simulate(platform){
+ const p=PLATFORMS[platform],els=new Map();let clicks=0;
+ class El{constructor(t,opts={}){this.tagName=t.toUpperCase();this.type=opts.type||"";this.innerText=opts.text||"";this.textContent=this.innerText;this.disabled=false;this.files=[];this.events=[];this.attrs={};this.checked=false;this.isContentEditable=opts.editable||false;this._value=opts.value||""}getClientRects(){return [1]}getAttribute(k){return this.attrs[k]??null}matches(q){return q.split(",").some(x=>x==="input"&&this.tagName==="INPUT"||x==="textarea"&&this.tagName==="TEXTAREA"||x==='input[type=checkbox]'&&this.type==="checkbox"||x==="a[href]"&&this.tagName==="A")}dispatchEvent(e){this.events.push(e.type);return true}click(){if(this.type==="checkbox")this.checked=!this.checked;if(this.onClick)this.onClick();}focus(){}replaceChildren(v){this.innerText=this.textContent=v.textContent}get value(){return this._value}set value(v){this._value=v}}
+ const add=(s,tag,opts)=>{const e=new El(tag,opts);els.set(s,[e]);return e};
+ add("#account","div",{value:"A"});const video=add("#v","input",{type:"file"}),cv=add("#cv","input",{type:"file"}),ch=add("#ch","input",{type:"file"}),title=add("#title","input"),desc=add("#desc","textarea"),tags=add("#tags","textarea"),ai=add("#ai","input",{type:"checkbox"}),category=add("#category","input");add("#ready","div",{value:"上传完成"});const prod=add("#product","button",{value:"0000000000000001"});const productId=add("#selectedId","div"),productName=add("#selectedName","div"),mode=add("#mode","div");prod.onClick=()=>{productId.value="0000000000000001";productName.value="虚构券";mode.value="团购"};const publish=add("#publish","button",{value:p.submit[0]});publish.onClick=()=>clicks++;
+ const doc={querySelectorAll:s=>els.get(s)||[],createTextNode:s=>({textContent:s})};
+ class Transfer{constructor(){this.files=[];this.items={add:f=>this.files.push(f)}}}
+ class EventStub{constructor(type){this.type=type}}
+ let handler;const context={document:doc,location:{origin:p.origin,pathname:p.path},chrome:{runtime:{id:"test-ext",onMessage:{addListener:h=>handler=h}}},getComputedStyle:()=>({visibility:"visible",display:"block"}),HTMLInputElement:El,HTMLTextAreaElement:El,DataTransfer:Transfer,Event:EventStub,InputEvent:EventStub,File,Uint8Array,atob,setTimeout,Date,console};
+ vm.createContext(context);vm.runInContext(script,context);
+ const send=(op,args={})=>new Promise(r=>handler({namespace:"blacklight",op,...args},{id:"test-ext"},r));
+ const values={title:"离线测试",description:"模拟描述",tags:"试验 团购",tagsArray:["试验","团购"],videoName:"v.mp4",coverVName:"v.png",coverHName:"h.png",category:"知识",productId:"0000000000000001",productName:"虚构券",promotionMode:"团购"};
+ const steps=[{action:"file",selector:"#v",file:"video"},{action:"file",selector:"#cv",file:"coverV"},{action:"file",selector:"#ch",file:"coverH"},{action:"fill",selector:"#title",key:"title"},{action:"fill",selector:"#desc",key:"description"},{action:"fill",selector:"#tags",key:"tags"},{action:"fill",selector:"#category",key:"category"},{action:"check",selector:"#ai"}];
+ if(platform==="douyin")steps.push({action:"selectExact",selector:"#product",key:"productId"});
+ const guards={video:{selector:"#v",kind:"fileName",key:"videoName"},coverV:{selector:"#cv",kind:"fileName",key:"coverVName"},coverH:{selector:"#ch",kind:"fileName",key:"coverHName"},title:{selector:"#title",kind:"equals",key:"title"},description:{selector:"#desc",kind:"contains",key:"description"},tags:{selector:"#tags",kind:"allTags",key:"tagsArray"},category:{selector:"#category",kind:"equals",key:"category"},ai:{selector:"#ai",kind:"checked"},ready:{selector:"#ready",kind:"present"}};
+ if(platform==="douyin")Object.assign(guards,{productId:{selector:"#selectedId",kind:"equals",key:"productId"},productName:{selector:"#selectedName",kind:"equals",key:"productName"},promotionMode:{selector:"#mode",kind:"equals",key:"promotionMode"}});
+ const profile={platform,account:{selector:"#account",expected:"A"},steps,guards,submit:{selector:"#publish",text:p.submit[0]}};
+ const base={origin:p.origin,path:p.path,profile,values,runId:"run",keys:Object.keys(guards),submitLabels:p.submit};
+ async function transfer(slot,name){const payload={...base,slot,name,type:"application/octet-stream",size:3};assert((await send("fileBegin",payload)).ok);assert((await send("fileChunk",{...payload,chunk:btoa("123")})).ok);assert((await send("fileEnd",payload)).ok)}
+ return {send,base,els,transfer,clicks:()=>clicks,video,cv,ch,title,desc,ai,profile,values};
+}
+for(const platform of Object.keys(PLATFORMS))test(platform+"：内容脚本三文件准备与回读，显式提交",async()=>{
+ const m=simulate(platform);await m.transfer("video","v.mp4");await m.transfer("coverV","v.png");await m.transfer("coverH","h.png");
+ assert((await m.send("prepare",m.base)).ok);assert.equal(m.clicks(),0);assert.equal(m.video.files[0].size,3);assert.equal(m.title.value,"离线测试");assert(m.ai.checked);
+ const check=await m.send("verify",m.base);assert(check.ok);assert(Object.values(check.data).every(Boolean));assert((await m.send("submit",m.base)).ok);assert.equal(m.clicks(),1);assert(!(await m.send("submit",m.base)).ok);assert.equal(m.clicks(),1)
+});
+test("错误账号无法传输文件或准备",async()=>{const m=simulate("douyin");m.base.profile.account.expected="B";assert(!(await m.send("prepare",m.base)).ok);assert.equal(m.clicks(),0)});
+test("准备后再次提交前账号变化会失败",async()=>{const m=simulate("douyin");await m.transfer("video","v.mp4");await m.transfer("coverV","v.png");await m.transfer("coverH","h.png");assert((await m.send("prepare",m.base)).ok);m.els.get("#account")[0].value="X";assert(!(await m.send("submit",m.base)).ok);assert.equal(m.clicks(),0)});
+test("商品候选重复或选择不准确立即停止",async()=>{const m=simulate("douyin");await m.transfer("video","v.mp4");await m.transfer("coverV","v.png");await m.transfer("coverH","h.png");m.els.get("#product").push(m.els.get("#product")[0]);assert(!(await m.send("prepare",m.base)).ok);assert.equal(m.clicks(),0)});
+test("文件分块不完整拒绝挂载",async()=>{const m=simulate("douyin");assert((await m.send("fileBegin",{...m.base,slot:"video",name:"bad",type:"video/mp4",size:9})).ok);assert(!(await m.send("fileEnd",{...m.base,slot:"video"})).ok)});
+test("准备阶段不能指定发布按钮，即使配置被修改",async()=>{const m=simulate("douyin");m.profile.steps=[{action:"click",selector:"#publish",text:"发布"}];assert(!(await m.send("prepare",m.base)).ok);assert.equal(m.clicks(),0)});

@@ -1,0 +1,10 @@
+{
+  "manifest_version":3,"name":"黑灯视频工厂 · 四平台发布","version":"0.4.0",
+  "description":"在已登录的 Chrome 原标签页准备并核对四平台发布，读取来客及生意经公开业务字段。",
+  "minimum_chrome_version":"114",
+  "permissions":["tabs","scripting","storage","sidePanel"],
+  "host_permissions":["https://creator.douyin.com/*","https://cp.kuaishou.com/*","https://channels.weixin.qq.com/*","https://member.bilibili.com/*","https://life.douyin.com/*","https://www.life-data.cn/*"],
+  "background":{"service_worker":"background.js","type":"module"},
+  "action":{"default_title":"黑灯视频工厂"},
+  "side_panel":{"default_path":"panel.html"}
+}

@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>黑灯视频工厂</title><link rel="stylesheet" href="panel.css"></head><body>
+<header><span class="badge">BLACKLIGHT 0.4 BETA</span><h1>四平台发布工厂</h1><p>复用已登录 Chrome 标签页 · 不启动新浏览器</p></header>
+<main>
+<section><h2>01 · 发布任务</h2><label>导入任务 JSON（可选）<input id="taskFile" type="file" accept="application/json,.json"></label>
+<label>成片 MP4<input id="video" type="file" accept="video/mp4,video/*"></label>
+<div class="grid"><label>3:4 竖封面<input id="coverV" type="file" accept="image/*"></label><label>4:3 横封面<input id="coverH" type="file" accept="image/*"></label></div>
+<label>标题<input id="title" placeholder="输入已审核标题"></label><label>描述<textarea id="description" rows="3"></textarea></label><label>话题（每行或逗号分隔）<textarea id="tags" rows="2"></textarea></label>
+<label>内容来源<select id="ai"><option value="">请选择</option><option value="true">AI 生成（需声明）</option><option value="false">非 AI 生成</option></select></label>
+<label>B站分区<input id="category" placeholder="平台显示的精确分区"></label>
+<label>抖音推广方式<select id="mode"><option value="none">不挂载</option><option value="product">团购商品 ID</option><option value="location">精准商场位置</option></select></label>
+<div class="grid"><label>商品 ID<input id="productId" inputmode="numeric" placeholder="字符串 ID"></label><label>商品/位置全名<input id="promoName"></label></div></section>
+<section><h2>02 · 绑定现有标签页</h2><button id="refresh">重新扫描已有编辑页</button><div id="targets"></div><p class="hint">没有合格页面时请在原 Chrome 手动进入相应发布页。多个同平台账号时选择正确标签并配置身份回读。</p></section>
+<section><h2>03 · 录制 / 配置选择器</h2><p class="hint">平台 DOM 会变化。模板已提供已知文本字段，账号、封面及其他物料回读规则需要首次校准；没有完整证据不会自动提交。</p><label>配置平台<select id="profilePlatform"><option value="douyin">抖音</option><option value="kuaishou">快手</option><option value="wechat">视频号</option><option value="bilibili">B站</option></select></label><button id="loadProfile">加载配置</button> <button id="pick">拾取页面选择器</button><pre id="picked"></pre><div class="grid"><label>录制用途<select id="recordAction"><option value="click">点击控件</option><option value="fill">填写字段</option><option value="file">文件上传</option><option value="check">勾选声明</option><option value="selectExact">选择准确候选</option><option value="wait">等待元素</option><option value="guard">回读证据</option><option value="account">账号身份</option><option value="submit">最终投稿按钮</option></select></label><label>字段名/精确文字<input id="recordValue" placeholder="如 title、video、发布"></label></div><button id="recordAdd">把拾取元素加入流程</button><textarea id="profile" rows="12" spellcheck="false" class="mono"></textarea><button id="saveProfile">保存到本机</button></section>
+<section><h2>04 · 执行</h2><label class="check"><input id="confirm" type="checkbox">确认本次内容、目标账号、推广信息及发布权限</label>
+<button id="inspect">预检</button> <button id="prepare" class="primary">仅准备表单</button><button id="submit" class="primary">核对并提交已准备稿件</button><button id="oneClick" class="primary">一键准备并正式提交（已校准）</button>
+<p class="hint">准备未成功或回读不完整不会投稿。点击提交后无论是否收到回执均锁定，须核对作品管理，不自动再发。</p><button id="receipts">查看本机回执</button><label>现有作品管理页<select id="resultTab"></select></label><button id="readReceipt">核对原单并读取平台作品链接</button></section>
+<section><h2>05 · 生意经 / 来客（只读）</h2><label>现有数据页<select id="dataTab"></select></label><div class="grid"><label>昨日排名指标<select id="rankMetric"><option>商品成交金额</option><option>商品成交券数</option></select></label><label>数量<input type="number" min="1" max="20" id="rankLimit" value="10"></label></div><button id="rank">核验并读取当前排名</button><button id="detail">读取当前商品详情</button><p class="hint">先在来客原主页进生意经，选择昨天并点击平台降序。详情请在原页面打开目标商品。只读核对，不修改后台。</p><button id="exportData">下载最近结果 JSON</button></section>
+<section><h2>执行日志</h2><pre id="log" aria-live="polite"></pre></section>
+</main></body><script type="module" src="panel.js"></script></html>

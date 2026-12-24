@@ -1,0 +1,18 @@
+import test from "node:test";import assert from "node:assert/strict";
+import {PLATFORMS,editorMatches,platformOf,validateTask,requiredGuards,validateProfile,receiptKey,maySubmit,eligibleTabs,validateRank,yesterdayShanghai} from "../../extension/core.js";
+const sample={title:"测试",description:"非真实商品",tags:["团购","测试"],category:"知识",aiGenerated:true,promotion:{mode:"product",id:"0000000000000001",name:"示例商品"}};
+test("四端精确域名与原编辑路径",()=>{assert.equal(Object.keys(PLATFORMS).length,4);for(const[k,p] of Object.entries(PLATFORMS)){assert.equal(platformOf(p.origin+p.path),k);assert(editorMatches(p.origin+p.path+"?foo=1",k));assert(!editorMatches(p.origin.replace("https://","https://evil.")+p.path,k));assert(!editorMatches(p.origin+"/other",k))}});
+test("只匹配已存在标签且排除非编辑页",()=>{assert.deepEqual(eligibleTabs([{id:1,url:"https://creator.douyin.com/creator-micro/content/upload"},{id:2,url:"https://creator.douyin.com/"},{id:3,url:"https://evil.test/"}],"douyin").map(t=>t.id),[1])});
+test("商品ID保持字符串，不接受数字精度丢失",()=>{assert.equal(validateTask(sample).promotion.id,"0000000000000001");assert.throws(()=>validateTask({...sample,promotion:{mode:"product",id:1234567890123456,name:"x"}}))});
+test("位置与商品互斥",()=>assert.throws(()=>validateTask({...sample,promotion:{mode:"location",id:sample.promotion.id,name:"x"}})));
+test("必须明确AI声明、无重复话题",()=>{assert.throws(()=>validateTask({...sample,aiGenerated:undefined}));assert.throws(()=>validateTask({...sample,tags:["x","#x"]}))});
+test("商品挂载精确名称/ID与模式校验",()=>{const g=requiredGuards("douyin",validateTask(sample));for(const key of ["productId","productName","promotionMode","ai"])assert(g.includes(key));assert(!g.includes("location"))});
+test("B站必须有分区及横封面",()=>assert(requiredGuards("bilibili",sample).includes("category")&&requiredGuards("bilibili",sample).includes("coverH")));
+test("账号未校准不能执行",()=>assert.throws(()=>validateProfile({platform:"douyin",steps:[],guards:{}},"douyin",sample)));
+test("准备阶段禁止点击投稿",()=>assert.throws(()=>validateProfile({platform:"douyin",account:{selector:"#a",expected:"a"},steps:[{action:"click",selector:"#p",text:"发布"}],guards:{}},"douyin",sample)));
+test("空规则及宽松的商品ID规则拒绝正式提交",()=>{const p={platform:"douyin",account:{selector:"#a",expected:"a"},steps:[],guards:{productId:{selector:"#id",kind:"contains",key:"productId"},video:{selector:"#v",kind:"present"}}};const m=validateProfile(p,"douyin",sample);assert(m.includes("productId"));assert(m.includes("video"))});
+test("防重状态不是重试状态",()=>{assert(maySubmit(undefined));assert(maySubmit({state:"prepared"}));assert(!maySubmit({state:"submit_unknown"}));assert(!maySubmit({state:"prepare_unknown"}));assert.notEqual(receiptKey("douyin","A","abc"),receiptKey("douyin","B","abc"))});
+const snapshot={checked:["昨天"],periods:["2026-12-23 至 2026-12-23"],loading:false,headers:[{index:"1",text:"商品"},{index:"2",text:"商品成交金额",descending:true},{index:"3",text:"商品成交券数"}],rows:[{cells:[{index:"1",text:"虚构商品A ID: 0000000000000001"},{index:"2",text:"¥20.10"},{index:"3",text:"2"}]},{cells:[{index:"1",text:"虚构商品B ID: 0000000000000002"},{index:"2",text:"¥10.00"},{index:"3",text:"1"}]}]};
+test("日期按上海时区，不受服务器时区影响",()=>assert.equal(yesterdayShanghai(new Date("2026-12-23T17:00:00Z")),"2026-12-23"));
+test("排行榜保留ID字符串和金额分",()=>{const r=validateRank(snapshot,"商品成交金额",2,"2026-12-23");assert.equal(r[0].product_id,"0000000000000001");assert.equal(r[0].sales_amount_fen,2010)});
+test("未核实日期/未降序/行数不足拒绝出榜",()=>{assert.throws(()=>validateRank(snapshot,"商品成交金额",2,"2026-12-22"));assert.throws(()=>validateRank({...snapshot,loading:true},"商品成交金额",2,"2026-12-23"));assert.throws(()=>validateRank({...snapshot,rows:[...snapshot.rows].reverse()},"商品成交金额",2,"2026-12-23"));assert.throws(()=>validateRank(snapshot,"商品成交金额",3,"2026-12-23"))});
