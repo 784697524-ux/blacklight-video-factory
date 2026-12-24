@@ -28,7 +28,7 @@
 | 历史四端 Node 回归 | 108/111，退出 1（HTTP 服务/重置/停止三项失败） |
 | 历史 Automa-flow npm ci / vitest | 退出 254/127；下载完整性/依赖失败，未跑通，不能沿用历史测试数字 |
 | 新扩展 core + content 模拟 DOM | 23/23，退出 0；四端文件分块、表单填充/回读、显式提交、账号和商品不一致停止、重复提交拒绝 |
-| Chromium 浏览器端端到端 | 未开始运行场景；本机 /usr/bin/chromium 启动器所需 binary 缺失，Chrome for Testing 下载被网络阻断。保留可执行 fixture 测试代码；需有完整 Chromium 的开发机运行 |
+| Chromium 浏览器端端到端 | 本机缺完整 Chromium；已改用独立 GitHub Actions 标准 runner 的 Playwright 1.62.1 Chromium，四平台 fixture 成功（见下）。未接真实后台 |
 
 ## 真实验收门槛
 按平台依次在用户已有 Chrome 个人资料内手动进入编辑页；只填表、检查真实上传进度/标题/原生话题 chip/两种封面/AI声明/正确账号；抖音商品必须核对精确数字字符串与名字，位置必须核对商场全名，两者互斥；B站分区必须核对；禁止默认选择搜索第一条。若平台重建文件输入导致无法回读文件名，需升级专用适配，不把 present 当成已完成。再由用户明确授权一条测试视频发布，原单核对状态与链接后才能认定线上通过。钉钉 AI 表按钮/写回需要独立授权和去重设计，当前不修改生产表。
@@ -40,3 +40,9 @@ node --test tests/extension/core.test.mjs tests/extension/content.test.mjs
 # 开发机需要 Playwright 与实际 Chrome/Chromium；模拟四站，不访问真实后台
 CHROMIUM=/path/to/chromium node tests/extension/browser.test.mjs
 ```
+
+## Beta.2 隔离 Chromium 验收（2026-12-24）
+- 第一次 [CI #51607642972](https://github.com/784697524-ux/blacklight-video-factory/actions/runs/51607642972) 实际找到一个缺陷：HTML button 默认 value 为空，导致精准候选和投稿按钮误判。离线纯 DOM 模拟之前未覆盖真实浏览器行为。
+- 修复为仅输入框/文本域/select 读取 value，按钮及其他元素读可见文字；调整单元测试的 button.value 为空，测试不再依赖假行为。
+- 第二次 [CI #51608099936](https://github.com/784697524-ux/blacklight-video-factory/actions/runs/51608099936) 退出 0：23/23 unit、Chromium 四端 fixture PASS。两个抖音原编辑页必须显式选择；另一个账号未投稿、三文件上传、精确商品 ID、回读、仅准备不提交、每端只点击一次、无新增业务标签均通过。
+- 版本更新为 0.4.0-beta.2。该结果只验证在隔离真实 Chromium 内对模拟平台页面的扩展运行；受管云 Chrome 停在系统侧载权限，真实抖音账号/真实作品与真实平台 UI 仍未验收。无真实投稿、无业务数据或 Cookie。
