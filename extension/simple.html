@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>黑灯视频工厂</title><link rel="stylesheet" href="simple.css"></head><body>
+<header><div class="vis"><span class="dot"></span> BLACKLIGHT FACTORY <small>0.5 beta</small></div><h1>短视频工厂</h1><p>选素材 · 勾平台 · 一键发布</p></header>
+<main>
+<section><div class="heading"><span>01</span><h2>内容</h2><small>仅视频必填</small></div>
+ <label class="filezone"><strong>选择视频</strong><span id="videoName">MP4 / MOV 等</span><input id="video" type="file" accept="video/*,.mp4,.mov"></label>
+ <label>标题<input id="title" placeholder="选填"></label>
+ <label>内容<textarea id="description" rows="3" placeholder="选填"></textarea></label>
+ <label>话题<input id="tags" placeholder="选填，逗号或 # 分隔"></label>
+ <div class="two"><label>声明<select id="ai"><option value="">平台默认（选填）</option><option value="true">内容为 AI 生成</option><option value="false">非 AI 生成</option></select></label><label>抖音推广<select id="mode"><option value="none">不挂载</option><option value="product">团购商品 ID</option><option value="location">位置 / POI ID</option></select></label></div>
+ <label id="promotionBox" hidden><span id="promotionLabel">推广 ID</span><input id="promotionId" inputmode="numeric" placeholder="准确数字 ID"></label>
+ <details><summary>更多素材（可选）</summary><div class="two"><label>竖封面<input id="coverV" type="file" accept="image/*"></label><label>横封面<input id="coverH" type="file" accept="image/*"></label></div><label>B站分区<input id="category" placeholder="平台要求时再选"></label></details>
+</section>
+<section><div class="heading"><span>02</span><h2>发布平台</h2><button class="text" id="refresh">刷新</button></div>
+ <div class="platform-grid" id="platforms"></div>
+ <p id="accountNote" class="muted"></p><button id="prepare" class="secondary">仅上传 / 填表测试</button>
+ <button id="publish" class="primary">发布已勾选平台</button><div id="progress" class="progress" aria-live="polite"></div><details><summary>发布记录及高级调试</summary><button id="receipts" class="text">本地回执</button><a href="panel.html">高级设置（旧版）</a><pre id="log"></pre></details>
+</section>
+<section><div class="heading"><span>03</span><h2>生意经选品</h2></div><p class="muted">复用已登录来客及生意经原标签页</p>
+ <div class="two"><label>时间<select id="range"><option value="yesterday">昨日</option><option value="week">最近 7 天</option></select></label><label>排名前 X<input id="limit" type="number" min="1" max="20" value="10"></label></div>
+ <label>排序指标<select id="metric"><option>商品成交金额</option><option>商品成交券数</option></select></label>
+ <label class="check"><input type="checkbox" id="details" checked>自动进入来客读取卡券详情、主图及规则</label>
+ <label class="check"><input type="checkbox" id="screenshots">同时保存详情页截图（浏览器允许时）</label>
+ <button id="rank" class="primary">查询商品榜单</button><div id="results"></div><button id="export" class="secondary" disabled>导出商品资料 JSON</button></section>
+</main><script type="module" src="simple.js"></script></body></html>
