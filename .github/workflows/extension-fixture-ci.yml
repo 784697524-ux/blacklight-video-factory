@@ -1,0 +1,27 @@
+name: Extension browser fixture (isolated)
+on:
+  push:
+    branches: [ci/extension-e2e-20261224]
+permissions:
+  contents: read
+jobs:
+  browser-fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout public source, no credentials or submodules
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Install pinned development-only Playwright
+        run: |
+          mkdir -p "$RUNNER_TEMP/blacklight-playwright"
+          npm --prefix "$RUNNER_TEMP/blacklight-playwright" install --no-save --package-lock=false --ignore-scripts playwright@1.62.1
+          "$RUNNER_TEMP/blacklight-playwright/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Run offline unit and browser fixtures
+        env:
+          BLACKLIGHT_PLAYWRIGHT: ${{ runner.temp }}/blacklight-playwright/node_modules/playwright
+        run: |
+          node --test tests/extension/core.test.mjs tests/extension/content.test.mjs
+          node tests/extension/browser.test.mjs
