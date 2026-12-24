@@ -64,6 +64,10 @@ export function eligibleTabs(tabs,platform){return tabs.filter(t=>editorMatches(
 export function validateRank(snapshot,metric="商品成交金额",limit=10,expectedDate){
  if(!Number.isInteger(limit)||limit<1||limit>20)throw Error("仅支持 1–20 条");
  if(!snapshot||snapshot.loading||!snapshot.checked?.includes("昨天")||!snapshot.periods?.some(p=>{const m=p.match(/\d{4}-\d{2}-\d{2}/g);return m?.length===2&&m.every(x=>x===expectedDate)}))throw Error("榜单日期或加载状态未核实");
+ return parseRankRows(snapshot,metric,limit);
+}
+export function parseRankRows(snapshot,metric="商品成交金额",limit=10){
+ if(!Number.isInteger(limit)||limit<1||limit>20||!snapshot||snapshot.loading)throw Error("榜单数量或加载状态未核实");
  const compact=x=>normalize(x).replace(/\s/g,"").replace(/[（(](元|张)[）)]$/,"").replace(/^商品/,"");
  const header=name=>{const h=snapshot.headers.filter(h=>compact(h.text)===compact(name));if(h.length!==1)throw Error("表头不唯一 "+name);return h[0]};
  const amt=header("成交金额"),count=header("成交券数"),sort=header(metric);

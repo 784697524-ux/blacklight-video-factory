@@ -1,4 +1,4 @@
-import {PLATFORMS,platformOf,receiptKey,normalize,yesterdayShanghai,validateRank} from './core.js';
+import {PLATFORMS,platformOf,receiptKey,normalize,yesterdayShanghai,parseRankRows} from './core.js';
 export {PLATFORMS,platformOf,receiptKey,yesterdayShanghai};
 export const dateLabels={yesterday:["昨天"],week:["近7天","最近7天","近七天","最近七天","近 7 天"]};
 export function simpleTask(input){
@@ -38,8 +38,7 @@ export function periodWindow(snapshot,range,now=new Date()){
 }
 export function readSimpleRank(snapshot,range,metric,limit,now=new Date()){
  const period=periodWindow(snapshot,range,now);
- // reuse proven rank parser without falsifying the output period.
- const rank=validateRank({...snapshot,checked:["昨天"],periods:[period.end+" 至 "+period.end]},metric,limit,period.end);
+ const rank=parseRankRows(snapshot,metric,limit);
  return {period,metric,products:rank};
 }
 export function detailUrl(groupid,id){if(!/^\d{5,25}$/.test(groupid)||!/^\d{6,25}$/.test(id))throw Error("商品或商家 ID 无效");return "https://life.douyin.com/p/tobias/goods/detail?"+new URLSearchParams({groupid,product_id:id,industry:"tobias"});}

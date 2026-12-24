@@ -63,16 +63,16 @@ async function prepare(m){const p=bind(m),t=m.task;run.task=t;
  if(files.has("coverV"))run.coverV=await applyCover("coverV");if(files.has("coverH"))run.coverH=await applyCover("coverH");
  if(t.aiGenerated===true){await wait(()=>checkAI(p),15000);run.ai=true}
  if(m.platform==="douyin"&&t.promotion.mode!=="none"){await promotion(t);run.promotion=true}
- const ready=await wait(()=>{const b=submitButton(p);if(errors().length)throw Error(errors().join("；"));return enabled(b)&&!busy()&&!dialog().length&&b},120000);
- run.prepared=true;return {video:run.video,account:run.account,fields:{title:!!run.titleEl,caption:!!run.caption,ai:!!run.ai,coverV:!!run.coverV,coverH:!!run.coverH,promotion:!!run.promotion},ready:!!ready};
+ const ready=await wait(()=>{const b=submitButton(p);if(errors().length)throw Error(errors().join("；"));return !busy()&&!dialog().length&&b},120000);
+ run.prepared=true;return {video:run.video,account:run.account,fields:{title:!!run.titleEl,caption:!!run.caption,ai:!!run.ai,coverV:!!run.coverV,coverH:!!run.coverH,promotion:!!run.promotion},ready:enabled(ready)};
 }
-function finalSubmit(m){const p=bind(m);if(run.submitted||!run.prepared)throw Error("原稿未准备好或已尝试提交");if(run.account&&identity(m.platform)!==run.account)throw Error("提交前账号未能复核");
+function finalSubmit(m,doClick=true){const p=bind(m);if(run.submitted||!run.prepared)throw Error("原稿未准备好或已尝试提交");if(run.account&&identity(m.platform)!==run.account)throw Error("提交前账号未能复核");
  if(run.titleEl&&val(textField(run.titleEl))!==norm(run.task.title))throw Error("标题有变化");
  if(run.caption&&val(textField(p.desc))!==norm(run.caption))throw Error("内容或话题有变化");
  if(run.ai){const items=leaf(p.ai);if(!items.length)throw Error("AI声明待复核");const el=items[0].closest('label,[role=checkbox],[role=radio]')||items[0].parentElement;const cc=el.matches?.('[role=checkbox],[role=radio]')?el:el.querySelector('input[type=checkbox],input[type=radio],[role=checkbox],[role=radio]');if(!cc||!checked(cc))throw Error("AI声明未勾选")}
  if(run.promotion&&!run.promotionVerify?.())throw Error("推广 ID 无法复核，未提交");
  const es=errors();if(es.length)throw Error(es.join("；"));if(busy()||dialog().length)throw Error("上传未完成或有平台确认弹窗");
- const b=submitButton(p);if(!enabled(b))throw Error("平台发布按钮仍不可用，请补充页面实际必填项");run.submitted=true;b.click();return {clicked:true}
+ const b=submitButton(p);if(!enabled(b))throw Error("平台发布按钮仍不可用，请补充页面实际必填项");if(!doClick)return {ready:true};run.submitted=true;b.click();return {clicked:true}
 }
 function rankHeader(metric){const key=norm(metric).replace(/^商品/,"");return uniq(all('th[aria-colindex]').filter(e=>vis(e)&&norm(e.innerText).replace(/^商品/,"").replace(/[（(](元|张)[）)]$/,"")===key),"榜单表头不唯一")}
 async function rankSelect(m){if(location.origin!=="https://www.life-data.cn"||location.pathname!=="/product/my/chain/list")throw Error("不是生意经商品榜单");const a=all(".byted-radio-tag").filter(e=>vis(e)&&m.labels.includes(norm(e.innerText)));const tag=uniq(a,"未找到唯一日期选项");if(!tag.classList.contains("byted-radio-tag-checked"))tag.click();await wait(()=>all(".byted-radio-tag-checked").some(e=>vis(e)&&m.labels.includes(norm(e.innerText)))&&!all(".byted-loading-mask-show").some(vis),25000);
@@ -86,6 +86,7 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{if(sender.id!==chrome.
  case "chunk":bind(m);{const b=buffers.get(m.slot);if(!b)throw Error("文件未初始化");const a=Uint8Array.from(atob(m.chunk),c=>c.charCodeAt(0));b.parts.push(a);b.length+=a.length;if(b.length>b.size)throw Error("文件长度异常");return true}
  case "end":bind(m);{const b=buffers.get(m.slot);if(!b||b.length!==b.size)throw Error("文件传输不完整");files.set(m.slot,new File(b.parts,b.name,{type:b.type}));buffers.delete(m.slot);return true}
  case "prepare":return await prepare(m);
+ case "checkSubmit":return finalSubmit(m,false);
  case "submit":return finalSubmit(m);
  case "clear":files.clear();buffers.clear();return true;
  case "rankSelect":return await rankSelect(m);

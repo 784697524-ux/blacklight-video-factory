@@ -40,9 +40,9 @@ async function operate(publish){const t=task(),f=files(),videoHash=await hash(f.
    const runId=crypto.randomUUID();base={platform:k,runId};await chrome.storage.local.set({[key]:{state:"prepare_unknown",platform:k,account:account||null,title:t.title,tabId:id,time:new Date().toISOString()}});
    await send(id,"start",{...base,expected:account,confirmAccount:manual});state(p.name+"：上传视频中…");
    for(const slot of ["video","coverV","coverH"])if(f[slot])await transfer(id,base,slot,f[slot]);
-   const prep=await send(id,"prepare",{...base,task:t});await chrome.storage.local.set({[key]:{state:"prepared",platform:k,title:t.title,account:prep.account||account||null,time:new Date().toISOString(),tabId:id,runId,fields:prep.fields}});prepared.set(key,{id,base,fp});state(p.name+"：素材和已填写字段准备完成，未发布。");
+   const prep=await send(id,"prepare",{...base,task:t});await chrome.storage.local.set({[key]:{state:"prepared",platform:k,title:t.title,account:prep.account||account||null,time:new Date().toISOString(),tabId:id,runId,fields:prep.fields}});prepared.set(key,{id,base,fp});state(p.name+"：素材和已填写字段准备完成，未发布。"+(prep.ready?"":"平台按钮暂不可用，可在原页检查上传进度及实际必填项。"));
   }
-  if(publish){const previous=(await chrome.storage.local.get(key))[key];await chrome.storage.local.set({[key]:{...previous,state:"submit_unknown",attemptedAt:new Date().toISOString()}});await send(id,"submit",base);state(p.name+"：已点击发布，等待平台审核；请查看作品管理，不自动重投。")}
+  if(publish){await send(id,"checkSubmit",base);const previous=(await chrome.storage.local.get(key))[key];await chrome.storage.local.set({[key]:{...previous,state:"submit_unknown",attemptedAt:new Date().toISOString()}});await send(id,"submit",base);state(p.name+"：已点击发布，等待平台审核；请查看作品管理，不自动重投。")}
  }catch(e){state(p.name+"："+String(e.message||e)+"。已保留原页，未自动重试。")}finally{if(id)try{await send(id,"clear")}catch{}}}
 }
 function chooseDataPage(all,hostname){const match=all.filter(t=>{try{return new URL(t.url).hostname===hostname&&Number.isInteger(t.id)}catch{return false}});if(match.length===1)return match[0];const active=match.filter(t=>t.active);if(active.length===1)return active[0];if(!match.length)throw Error("请从来客打开并登录 "+hostname);throw Error("有多个 "+hostname+" 标签页，请激活目标页后再查询")}
