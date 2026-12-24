@@ -1,0 +1,12 @@
+{
+  "product_id": "1880000000000001",
+  "work_id": "7999999999999999999",
+  "account": "演示商家账号（虚构）",
+  "title": "演示标题",
+  "url": "https://www.douyin.com/video/7999999999999999999",
+  "status": "public",
+  "mode": "direct_coupon",
+  "target": "1880000000000001",
+  "ai_disclosed": true,
+  "evidence": "MOCK_ONLY"
+}

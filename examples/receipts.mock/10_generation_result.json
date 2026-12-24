@@ -1,0 +1,10 @@
+{
+  "product_id": "1880000000000001",
+  "job_id": "mock-job",
+  "status": "succeeded",
+  "charged_points": 180,
+  "video_sha256": "a06647aa84beb5e83d60e4dd73b0d8bf92bc526b98627e996c86b2d3be848603",
+  "bytes": 1024,
+  "duration_seconds": 24,
+  "evidence": "MOCK_ONLY"
+}

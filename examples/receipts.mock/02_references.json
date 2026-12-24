@@ -1,0 +1,19 @@
+{
+  "product_id": "1880000000000001",
+  "candidates": [
+    {
+      "url": "https://example.invalid/reference",
+      "source": "mock",
+      "checked_at": "2030-01-01T10:00:00+08:00",
+      "heat": {
+        "verified": false
+      },
+      "evidence": "mock",
+      "rights": "analysis_only",
+      "viewed": "unknown"
+    }
+  ],
+  "choice": "https://example.invalid/reference",
+  "rationale": "商品权益驱动冲突",
+  "adaptation": "原创广告文本"
+}

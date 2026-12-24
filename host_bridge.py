@@ -1,0 +1,43 @@
+"""Host-call planner. Returns only tool envelopes; never calls a remote service.
+
+The host must discover the current connector tool by semantic name and validate
+the real schema. A plan is not an approval or a receipt. In particular after
+an intent exists, query/reconcile only, not another side-effecting call.
+"""
+from factory import next_step
+
+def envelope(tool,args,requires_new_intent=False):
+    return {"tool":tool,"arguments":args,"execute_by":"authorized Codex/Dot host","requires_newly_recorded_intent":requires_new_intent}
+
+def plan(task,events):
+    s=next_step(task,events);p=s["phase"];out={"task_id":task["id"],"phase":p,"instructions":s.get("action","complete"),"calls":[],"dry_run":True}
+    if p=="product":
+        out["instructions"]="在本人已授权来客商品管理精确查ID；保存当前库存、真实头图、售卖时间含时区、规则与门店。先用现有连接器，无连接器则用授权云端浏览器。"
+    elif p=="references":
+        out["calls"]=[envelope("yingxu_get_case",{"case_id":"<用户指定或已选定案例>","target_duration_s":24})]
+        out["instructions"]="实时检索相关平台原帖和案例，核验可访问性、热度口径、作品时间码、授权素材，评估下单动机；具体指定案例不重选。"
+    elif p=="lock":
+        out["calls"]=[envelope("yingxu_local_workflow",{}),envelope("yingxu_director_start",{"model":task["model"],"resolution":task["resolution"],"aspect_ratio":task["ratio"],"duration_s":events["script"]["duration_seconds"],"user_request":"<原始用户请求>","facts":"<已核商品事实>"})]
+        out["instructions"]="实际已存在project时恢复现有稿件；本地预检、导入真实素材、review、真实同稿确认后lock。长稿用文件审查，不伪造回执。"
+    elif p=="quote":
+        l=events["lock"];a=events["storyboard"]["reference_assets"]
+        ids=[x["asset_id"] for x in a if x.get("asset_id") and x["kind"]!="exact_product_art"]
+        out["calls"]=[envelope("yingxu_quote_locked_project",{"project_id":l["project_id"],"draft_sha256":l["draft_sha256"],"reference_asset_ids":ids,"batch_id":b}) for b in l["batch_ids"]]
+        out["instructions"]="逐批正式报价并核实际model、media roles、计费时长、总额、有效期、词稿hash；本版单批可直接登记，多批分各子工单或采用当前MCP累计预算工具，避免将总价冒做单批。"
+    elif p=="generation_intent":
+        q=events["quote"];out["calls"]=[envelope("yingxu_confirm_generation",{"quote_id":q["quote_id"],"manifest_sha256":q["manifest_sha256"],"fixed_price":q["fixed_price"],"approved":True},True)]
+        out["instructions"]="仅当用户同版同价及条款批准、且当前原子record(generation_intent)返回recorded:true，才允许一次调用。无明确回执只能查原单，禁止直接重跑此计划。"
+    elif p=="job":
+        out["calls"]=[envelope("yingxu_director_status",{"project_id":events["quote"]["project_id"]})]
+    elif p=="generation_result":
+        out["calls"]=[envelope("yingxu_get_job",{"job_id":events["job"]["job_id"],"include_delivery":True,"accept_crc64":True,"wait_seconds":20})]
+    elif p=="qa":
+        out["instructions"]="下载真实成片校验供应商哈希、ffprobe/解码，核字幕/标识/价格/券面/音轨、双封面，未知项明确；仅已授权版可进入发布。"
+    elif p=="stock_recheck":
+        out["instructions"]="再次读取来客精确SKU、状态/库存/时间/价格/核销/门店。变化则中止并请求重新校验，不篡改旧账本。"
+    elif p=="publication_intent":
+        v=events["publication_approval"];out["calls"]=[{"tool":"yingxu_prepare_publication / current official publisher","arguments":{"authorized":True,"verified_account":v["account"],"mode":v["mode"],"target":v["target"],"publish_sha256":v["publish_sha256"]},"execute_by":"host must map to actual current tool schema","requires_newly_recorded_intent":True}]
+        out["instructions"]="使用当前版本映序发布CLI可用时优先；如不支持指定商品/实际账号依照官方工具和平台页面；只在新 intent 后提交一次，拒绝绕过验证码或站点限制。"
+    elif p in ("submission","publication_result"):
+        out["instructions"]="读取原平台作品/回执，核账号、标题、公开状态、精确商品或正确商场位置、AI声明。已有作品不再提交；审核中不算公开。"
+    return out

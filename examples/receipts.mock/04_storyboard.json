@@ -1,0 +1,25 @@
+{
+  "product_id": "1880000000000001",
+  "frames": [
+    {
+      "shot_id": "S01",
+      "status": "planned_only",
+      "source": "mock"
+    },
+    {
+      "shot_id": "S02",
+      "status": "planned_only",
+      "source": "mock"
+    }
+  ],
+  "reference_assets": [
+    {
+      "kind": "reference_image",
+      "asset_id": "mock-image",
+      "sha256": "a0e2eb2309f0a9d62ab84474b35b9d1b303d63b456b0df3503d61a9869d8990b",
+      "origin": "mock",
+      "rights": "own"
+    }
+  ],
+  "approval_ref": "MOCK_ONLY"
+}

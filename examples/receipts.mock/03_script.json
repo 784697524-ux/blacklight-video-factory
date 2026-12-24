@@ -1,0 +1,37 @@
+{
+  "product_id": "1880000000000001",
+  "hook": "五件怎么洗？",
+  "payoff": "明确价格与限制",
+  "duration_seconds": 24,
+  "shots": [
+    {
+      "id": "S01",
+      "start": 0,
+      "end": 3,
+      "visual": "金字",
+      "camera": "正面",
+      "sound": "原创男声",
+      "action": "价格出现"
+    },
+    {
+      "id": "S02",
+      "start": 3,
+      "end": 24,
+      "visual": "店铺/规则",
+      "camera": "正面",
+      "sound": "旁白",
+      "action": "展示权益"
+    }
+  ],
+  "title": "演示标题",
+  "mode": "sell",
+  "actual_facts": {
+    "price": "88.90",
+    "extra_fee": "1.00",
+    "sale_end": "2030-02-01T00:00:00+08:00"
+  },
+  "approval_ref": "MOCK_ONLY",
+  "disclosure": {
+    "fee_in_first_price_reveal": true
+  }
+}

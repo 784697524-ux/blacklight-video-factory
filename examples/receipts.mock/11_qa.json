@@ -1,0 +1,26 @@
+{
+  "product_id": "1880000000000001",
+  "raw_sha256": "a06647aa84beb5e83d60e4dd73b0d8bf92bc526b98627e996c86b2d3be848603",
+  "publish_sha256": "691e2bcb6df0dfce0f58663271abf6cc3dec6165c1bd1a15d0ab0529a15d7134",
+  "cover_vertical_sha256": "0e850c040e777df505090f68db6fb1c8e1279a04eb08b4640a7564daf95b20b4",
+  "cover_horizontal_sha256": "8bec9608007c6007a6f1b90a1eb1832ef309f38db34f319b6eafa6de86458ae7",
+  "duration_seconds": 24,
+  "title": "演示标题",
+  "description": "虚构案例 非真实商品",
+  "hashtags": [
+    "演示"
+  ],
+  "checks": {
+    "price": "pass",
+    "extra_fee": "pass",
+    "product": "pass",
+    "rules": "pass",
+    "cover_safe_zone": "pass",
+    "decode": "pass",
+    "copyright": "pass",
+    "audio": "pass",
+    "motion": "pass"
+  },
+  "ai_disclosed": true,
+  "evidence": "MOCK_ONLY"
+}

@@ -1,0 +1,10 @@
+{
+  "schema": 3,
+  "timezone": "Asia/Shanghai",
+  "merchant": {"account": "填写你实际登录的发布账号", "report_scope": "企业全范围"},
+  "selection": {"metric": "sales_amount", "top_n": 20, "min_days_remaining": 10, "skip_previously_made": true},
+  "creative": {"model": "happywan", "resolution": "720P", "ratio": "9:16", "duration_seconds": 24, "style": "y2k television commercial", "case_id": "y2k-astra", "max_points": null},
+  "publication": {"platform": "douyin", "mode": "direct_coupon", "paid_traffic": false, "require_public_receipt": true},
+  "permissions": {"schedule": false, "generation_requires_explicit_approval": true, "publication_requires_explicit_approval": true, "auto_retry_paid": false},
+  "connectors": {"yingxu": {"endpoint": "https://studio.yingxu.art/mcp", "preferred": "installed_connector"}, "merchant_console": "https://life.douyin.com/", "creator_console": "https://creator.douyin.com/"}
+}

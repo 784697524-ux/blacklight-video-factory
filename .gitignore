@@ -1,0 +1,7 @@
+work/
+*.sqlite*
+__pycache__/
+.env
+*.mp4
+*.wav
+*.log

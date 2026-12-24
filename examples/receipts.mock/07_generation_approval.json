@@ -1,0 +1,11 @@
+{
+  "product_id": "1880000000000001",
+  "quote_id": "mock-quote",
+  "project_id": "mock-project",
+  "manifest_sha256": "a6cf61764ea32c259b0abeb2a1a6cc572f2f1c15991e88effc39dd5e6f2279cd",
+  "points": 180,
+  "approved": true,
+  "terms_accepted": true,
+  "approved_at": "2030-01-01T10:02:00+08:00",
+  "approval_ref": "MOCK_ONLY"
+}

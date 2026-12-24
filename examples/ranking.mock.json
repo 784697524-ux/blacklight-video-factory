@@ -1,0 +1,6 @@
+[
+{"product_id":"1880000000000001","name":"虚构洗护券","date":"2030-01-01","scope":"演示范围","sales_amount":"16500.25","sales_count":185,"stock":500,"sale_end":"2030-02-01T00:00:00+08:00","status":"on_sale"},
+{"product_id":"1880000000000002","name":"虚构已售罄套餐","date":"2030-01-01","scope":"演示范围","sales_amount":"19000.00","sales_count":190,"stock":0,"sale_end":"2030-02-01T00:00:00+08:00","status":"on_sale"},
+{"product_id":"1880000000000003","name":"虚构即将停售商品","date":"2030-01-01","scope":"演示范围","sales_amount":"8000","sales_count":80,"stock":200,"sale_end":"2030-01-04T00:00:00+08:00","status":"on_sale"},
+{"product_id":"1880000000000004","name":"虚构已做过的商品","date":"2030-01-01","scope":"演示范围","sales_amount":"13000","sales_count":130,"stock":300,"sale_end":"2030-02-01T00:00:00+08:00","status":"on_sale"}
+]

@@ -1,0 +1,97 @@
+test_approval_exact (test_factory.Tests.test_approval_exact) ... ok
+test_bad_qa (test_factory.Tests.test_bad_qa) ... ok
+test_changed_price (test_factory.Tests.test_changed_price) ... ok
+test_cost_excess (test_factory.Tests.test_cost_excess) ... ok
+test_demo (test_factory.Tests.test_demo) ... ok
+test_estimate_not_quote (test_factory.Tests.test_estimate_not_quote) ... ok
+test_exact_id_string (test_factory.Tests.test_exact_id_string) ... ok
+test_expired_approval (test_factory.Tests.test_expired_approval) ... ok
+test_expired_midnight (test_factory.Tests.test_expired_midnight) ... ok
+test_failed_terminal (test_factory.Tests.test_failed_terminal) ... ok
+test_full (test_factory.Tests.test_full) ... ok
+test_history_made (test_factory.Tests.test_history_made) ... ok
+test_immutable (test_factory.Tests.test_immutable) ... ok
+test_intent_no_double (test_factory.Tests.test_intent_no_double) ... ok
+test_job_wrong (test_factory.Tests.test_job_wrong) ... ok
+test_missing_audio_quote (test_factory.Tests.test_missing_audio_quote) ... ok
+test_missing_first_fee (test_factory.Tests.test_missing_first_fee) ... ok
+test_negative_stock (test_factory.Tests.test_negative_stock) ... ok
+test_no_extra_fee (test_factory.Tests.test_no_extra_fee) ... ok
+test_no_paid_traffic (test_factory.Tests.test_no_paid_traffic) ... ok
+test_no_real_asset (test_factory.Tests.test_no_real_asset) ... ok
+test_no_secrets (test_factory.Tests.test_no_secrets) ... ok
+test_out_of_order (test_factory.Tests.test_out_of_order) ... ok
+test_parallel_intent (test_factory.Tests.test_parallel_intent) ... ok
+test_public_coupon_wrong (test_factory.Tests.test_public_coupon_wrong) ... ok
+test_public_link_wrong (test_factory.Tests.test_public_link_wrong) ... ok
+test_publication_no_double (test_factory.Tests.test_publication_no_double) ... ok
+test_quote_inconsistent_amount (test_factory.Tests.test_quote_inconsistent_amount) ... ok
+test_rank_fixture (test_factory.Tests.test_rank_fixture) ... ok
+test_rank_mixed_scope (test_factory.Tests.test_rank_mixed_scope) ... ok
+test_reviewing_not_public (test_factory.Tests.test_reviewing_not_public) ... ok
+test_rule_tz (test_factory.Tests.test_rule_tz) ... ok
+test_same_task (test_factory.Tests.test_same_task) ... ok
+test_sold_out (test_factory.Tests.test_sold_out) ... ok
+test_stale_stock (test_factory.Tests.test_stale_stock) ... ok
+test_tamper (test_factory.Tests.test_tamper) ... ok
+test_terms (test_factory.Tests.test_terms) ... ok
+test_timeline_gap (test_factory.Tests.test_timeline_gap) ... ok
+test_unauthorized_source (test_factory.Tests.test_unauthorized_source) ... ok
+test_unknown_audio_needs_consent (test_factory.Tests.test_unknown_audio_needs_consent) ... ok
+test_wrong_account (test_factory.Tests.test_wrong_account) ... ok
+test_wrong_media_role (test_factory.Tests.test_wrong_media_role) ... ok
+test_wrong_model (test_factory.Tests.test_wrong_model) ... ok
+test_wrong_price (test_factory.Tests.test_wrong_price) ... ok
+test_wrong_sku (test_factory.Tests.test_wrong_sku) ... ok
+test_wrong_target (test_factory.Tests.test_wrong_target) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 0.099s
+
+OK
+单元测试退出码: 0
+CLI 演练退出码: 0
+{
+  "mode": "OFFLINE MOCK — not actual payment or publication",
+  "task_id": "dfa58491f4214adabed54888d3c1daac",
+  "stage_count": 16,
+  "result": {
+    "phase": "complete",
+    "url": "https://www.douyin.com/video/7999999999999999999"
+  },
+  "note": "All IDs and URLs fictitious. No network, payment, or public posting."
+}
+选品CLI退出码: 0
+[
+  {
+    "task_id": "dfa58491f4214adabed54888d3c1daac",
+    "product_id": "1880000000000001",
+    "account": "演示商家账号（虚构）",
+    "creative_version": "mock-only",
+    "next": {
+      "phase": "complete",
+      "url": "https://www.douyin.com/video/7999999999999999999"
+    },
+    "made": true,
+    "published": true
+  }
+]
+历史去重CLI退出码: 0
+语法编译退出码: 0
+{
+  "file": "blacklight_qc_fixture.mp4",
+  "sha256": "eb9a4aec0279ce8d24915771324fab9ec4a3e09f255b939a7cb6781c49245d7b",
+  "bytes": 2273,
+  "width": 180,
+  "height": 320,
+  "duration_seconds": 2.0,
+  "ratio_ok": true,
+  "duration_ok": true,
+  "has_audio": false,
+  "aigc_metadata_present": false,
+  "technical_decode": "pass",
+  "visual": "unknown",
+  "audio_listening": "unknown",
+  "commerce_facts": "unknown"
+}
+技术质检CLI退出码: 0

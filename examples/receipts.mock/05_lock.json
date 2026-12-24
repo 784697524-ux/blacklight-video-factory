@@ -1,0 +1,13 @@
+{
+  "product_id": "1880000000000001",
+  "project_id": "mock-project",
+  "revision": 1,
+  "draft_sha256": "44fd717c82607606022111db2d9a9e26a2102bc4954070ff67b6cdc95d734212",
+  "manifest_sha256": "a6cf61764ea32c259b0abeb2a1a6cc572f2f1c15991e88effc39dd5e6f2279cd",
+  "passed": true,
+  "evidence": "MOCK_ONLY",
+  "mcp_build": "mock",
+  "batch_ids": [
+    "B01"
+  ]
+}
