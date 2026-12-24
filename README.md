@@ -1,3 +1,6 @@
+> **v0.5 Beta 极简三板块**：内容（仅视频必填）、四平台勾选发布、生意经昨日/近7天 TOP X 与来客详情。无需旧版账号选择器录制即可启动。
+> [使用说明](extension/README.md) · [极简版测试复盘](docs/integration/REVIEW-v0.5.md)。线上真实发布仍需实际平台校准。
+
 > **v0.4 Beta · 浏览器端四平台整合**：新增无需 Python、Node、OpenCLI 的 Chrome 扩展；与既有 v0.3 视频工厂并存。
 > [扩展安装及使用](extension/README.md) · [历史仓库整合与测试实录](docs/integration/REVIEW-v0.4.md) · [三套完整历史源码](legacy/README.md)。已通过隔离 Chromium 四平台 fixture 与 23 项离线模拟测试；真实登录后四站发布仍待逐端校准。
 
