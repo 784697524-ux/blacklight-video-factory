@@ -25,6 +25,18 @@ try{
  for(const p of Object.values(pages))assert.equal(await p.locator("body").getAttribute("data-clicked"),"1");
  await panel.locator("#publish").click();await panel.waitForFunction(()=>document.querySelector("#progress").textContent.includes("已有此视频任务"),null,{timeout:30000});
  for(const p of Object.values(pages))assert.equal(await p.locator("body").getAttribute("data-clicked"),"1");
+ // Real browser fixture: if the platform disables the submit button,
+ // keep the already uploaded draft and allow recheck without a second file upload.
+ for(const b of (await panel.locator(".platform input[type=checkbox]").all()).slice(1))await b.uncheck();
+ await pages.douyin.reload();await pages.douyin.locator("#publish").evaluate(e=>e.disabled=true);
+ await panel.locator("#video").setInputFiles({name:"second.mp4",mimeType:"video/mp4",buffer:Buffer.from("second independent fixture video")});
+ await panel.locator("#publish").click();await panel.waitForFunction(()=>document.querySelector("#progress").textContent.includes("平台发布按钮仍不可用"),null,{timeout:30000});
+ assert.equal(await pages.douyin.locator("body").getAttribute("data-clicked"),null);
+ assert.equal(await pages.douyin.locator("#video").evaluate(e=>e.files[0].name),"second.mp4");
+ await pages.douyin.locator("#publish").evaluate(e=>e.disabled=false);
+ await panel.locator("#publish").click();await panel.waitForFunction(()=>document.querySelector("#progress").textContent.includes("抖音：已点击发布"),null,{timeout:30000});
+ assert.equal(await pages.douyin.locator("body").getAttribute("data-clicked"),"1");
+ await panel.locator("#screenshots").uncheck();
  await panel.locator("#limit").fill("2");await panel.locator("#rank").click();await panel.waitForFunction(()=>document.querySelector("#results").textContent.includes("详情 完整"),null,{timeout:40000});
  assert((await panel.locator("#results").textContent()).includes(ids[1]));
  assert.equal(ctx.pages().length,initial);assert(laike.url().includes(ids[1]));
