@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "黑灯视频工厂 · 四平台发布",
-  "version": "0.5.0.1",
+  "version": "0.6.0.1",
   "description": "在已登录的 Chrome 原标签页准备并核对四平台发布，读取来客及生意经公开业务字段。",
   "minimum_chrome_version": "114",
   "permissions": [
@@ -29,5 +29,10 @@
   "side_panel": {
     "default_path": "simple.html"
   },
-  "version_name": "0.5.0-beta.1"
+  "version_name": "0.6.0-beta.1",
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ]
 }

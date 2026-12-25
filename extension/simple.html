@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>黑灯视频工厂</title><link rel="stylesheet" href="simple.css"></head><body>
-<header><div class="vis"><span class="dot"></span> BLACKLIGHT FACTORY <small>0.5 beta</small></div><h1>短视频工厂</h1><p>选素材 · 勾平台 · 一键发布</p></header>
+<header><div class="vis"><span class="dot"></span> BLACKLIGHT FACTORY <small>0.6 beta</small></div><h1>短视频工厂</h1><p>选素材 · 勾平台 · 一键发布</p></header>
 <main>
 <section><div class="heading"><span>01</span><h2>内容</h2><small>仅视频必填</small></div>
  <label class="filezone"><strong>选择视频</strong><span id="videoName">MP4 / MOV 等</span><input id="video" type="file" accept="video/*,.mp4,.mov"></label>
@@ -21,4 +21,13 @@
  <label class="check"><input type="checkbox" id="details" checked>自动进入来客读取卡券详情、主图及规则</label>
  <label class="check"><input type="checkbox" id="screenshots" checked>同时保存详情页截图（浏览器允许时）</label>
  <button id="rank" class="primary">查询商品榜单</button><div id="results"></div><button id="export" class="secondary" disabled>导出商品资料 JSON</button></section>
-</main><script type="module" src="simple.js"></script></body></html>
+<section><details id="remoteSection"><summary>智能体连接（MCP，可选）</summary>
+<p class="muted">连接自己的 HTTPS 调度服务器。只在此面板打开且连接时接单；不会传输 Cookie 或本地文件路径。</p>
+<label>服务器地址<input id="relayUrl" type="url" placeholder="https://你的域名"></label>
+<label>浏览器设备名<input id="deviceId" placeholder="例如 office-chrome"></label>
+<label>浏览器专用 Worker Token<input id="workerToken" type="password" autocomplete="off"></label>
+<label class="check"><input id="allowRemotePublish" type="checkbox">允许已明确授权的远程正式提交（默认关闭；账号仍必须精确匹配）</label>
+<button id="connectRelay" class="primary">连接任务服务器</button><button id="disconnectRelay" class="secondary" disabled>断开远程接单</button>
+<button id="stageVideo" class="secondary">暂存当前视频供智能体调用</button><pre id="assetStatus" class="muted">未暂存视频；本地按钮不受影响。</pre>
+<p id="relayStatus" class="muted" aria-live="polite">未连接</p>
+</details></section></main><script type="module" src="simple.js"></script></body></html>

@@ -1,7 +1,7 @@
 name: Extension browser fixture (isolated)
 on:
   push:
-    branches: [ci/extension-e2e-20261224, feature/simple-panel-20261224]
+    branches: [ci/extension-e2e-20261224, feature/simple-panel-20261224, feature/mcp-rpa-v06-20261225]
 permissions:
   contents: read
 jobs:
@@ -23,6 +23,8 @@ jobs:
         env:
           BLACKLIGHT_PLAYWRIGHT: ${{ runner.temp }}/blacklight-playwright/node_modules/playwright
         run: |
-          node --test tests/extension/core.test.mjs tests/extension/content.test.mjs tests/extension/simple.test.mjs
+          node --test tests/extension/core.test.mjs tests/extension/content.test.mjs tests/extension/simple.test.mjs tests/extension/remote.test.mjs
           node tests/extension/browser.test.mjs
           node tests/extension/simple-browser.test.mjs
+          python3 -m unittest discover -s tests/relay -v
+          node tests/extension/remote-browser.test.mjs
