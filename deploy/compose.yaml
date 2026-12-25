@@ -1,0 +1,26 @@
+name: blacklight-relay
+services:
+  relay:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    env_file: .env
+    ports:
+      - "127.0.0.1:${BLACKLIGHT_LOCAL_PORT:-8765}:8765"
+    volumes:
+      - relay-data:/data
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/healthz',timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    mem_limit: 256m
+volumes:
+  relay-data:

@@ -26,5 +26,5 @@ jobs:
           node --test tests/extension/core.test.mjs tests/extension/content.test.mjs tests/extension/simple.test.mjs tests/extension/remote.test.mjs
           node tests/extension/browser.test.mjs
           node tests/extension/simple-browser.test.mjs
-          python3 -m unittest discover -s tests/relay -v
+          python3 -m unittest discover -s tests/relay_tests -v
           node tests/extension/remote-browser.test.mjs

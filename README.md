@@ -1,3 +1,7 @@
+# v0.6 Beta · 自部署 MCP + 本地 Chrome RPA
+
+新版本入口：[START_V06.md](START_V06.md) · [阿里云部署指南](deploy/README.md)。保留旧版工厂技能和本地扩展；远程连接无需发布人员配置 Python、Node.js、OpenCLI。固定流程由浏览器执行，真实平台待验收。
+
 > **v0.5 Beta 极简三板块**：内容（仅视频必填）、四平台勾选发布、生意经昨日/近7天 TOP X 与来客详情。无需旧版账号选择器录制即可启动。
 > [使用说明](extension/README.md) · [极简版测试复盘](docs/integration/REVIEW-v0.5.md)。线上真实发布仍需实际平台校准。
 

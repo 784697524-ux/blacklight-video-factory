@@ -95,3 +95,10 @@ CLI 演练退出码: 0
   "commerce_facts": "unknown"
 }
 技术质检CLI退出码: 0
+
+v0.6 beta.1 (2026-12-25)
+- Local Python 3.12: 57 tests passed (49 factory, 8 relay including real standard MCP Python SDK 1.29.0 via localhost HTTP). Real server loopback only.
+- Node 24: 33 extension unit tests passed. Deployment YAML parse, distinct token creation and mode 0600, no-overwrite verified.
+- First CI browser run: https://github.com/784697524-ux/blacklight-video-factory/actions/runs/51697326223 ; isolated Chromium mock business fixture: remote MCP Top3 dispatch 1455ms, query run 972ms; four platforms prepare, remote submit permission disabled/enabled, original receipt/duplicate lock; no live account, no real publication. SDK unavailable on CI runner, tested locally.
+- Docker engine and live Alibaba Cloud HTTPS not available here; deployment config parsed and local Python process tested, actual container deployment not claimed.
+- Official Codex/千问办公/豆包 production client connections, live platform selectors and Windows first-install remain deployment acceptance, not verified by simulated fixtures.

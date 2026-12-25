@@ -170,6 +170,8 @@ def handle_mcp(store,msg):
 
 class API(BaseHTTPRequestHandler):
     server_version="BlacklightRelay/0.6"
+    def setup(self):
+        super().setup();self.connection.settimeout(30)
     def log_message(self,*a):pass  # no query strings, tokens or task data in access logs
     def out(self,data=None,status=200):
         raw=json.dumps(data,ensure_ascii=False,separators=(",",":")).encode() if data is not None else b""
@@ -218,7 +220,7 @@ class API(BaseHTTPRequestHandler):
         except Exception:self.out({"error":"server error; inspect original task"},500)
 
 def create_server(bind,port,db,operator,worker,origins=()):
-    if len(operator)<32 or len(worker)<32 or operator==worker:raise ValueError("distinct operator and worker tokens (>=32 characters) required")
+    if len(operator)<32 or len(worker)<32 or operator==worker or "REPLACE_" in operator or "REPLACE_" in worker:raise ValueError("distinct operator and worker tokens (>=32 characters) required")
     s=ThreadingHTTPServer((bind,port),API);s.store=Store(db);s.operator=operator;s.worker=worker;s.origins=set(origins);return s
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--bind",default=os.getenv("BLACKLIGHT_BIND","127.0.0.1"));ap.add_argument("--port",type=int,default=int(os.getenv("BLACKLIGHT_PORT","8765")));ap.add_argument("--db",default=os.getenv("BLACKLIGHT_DB","data/blacklight.sqlite3"));a=ap.parse_args()

@@ -78,6 +78,21 @@ class Tests(unittest.TestCase):
         p=pathlib.Path(__file__).resolve().parents[1]/"examples/ranking.mock.json"
         r=rank(read_json(p),"2030-01-01","演示范围",20,"2030-01-01T10:00:00+08:00",10,["1880000000000004"])
         self.assertEqual([x["rank"] for x in r["eligible"]],[2]);self.assertEqual(len(r["skipped"]),3)
+    def test_rank_strict_ten_days_and_distinct_redemption(self):
+        p=pathlib.Path(__file__).resolve().parents[1]/"examples/ranking.mock.json"
+        row=read_json(p)[0];row.update(stock=10,status="on_sale",sale_end="2030-01-11T10:00:00+08:00",use_window="2030-03-31")
+        out=rank([row],"2030-01-01","演示范围",1,"2030-01-01T10:00:00+08:00",10)
+        self.assertFalse(out["eligible"]);self.assertEqual(out["skipped"][0]["reason"],"not enough remaining sale time")
+        row["sale_end"]="2030-01-11T10:00:01+08:00"
+        self.assertEqual(len(rank([row],"2030-01-01","演示范围",1,"2030-01-01T10:00:00+08:00",10)["eligible"]),1)
+    def test_face_value_and_historical_promotion_not_current_price(self):
+        s,d=self.rows[0];d=copy.deepcopy(d);d["face_value"]="100.00";d["historical_merchant_promotion"]="63.00"
+        record(self.c,self.tid,s,d);record(self.c,self.tid,*self.rows[1]);s,script=self.rows[2]
+        for wrong in ("100.00","63.00"):
+            bad=copy.deepcopy(script);bad["actual_facts"]["price"]=wrong
+            with self.assertRaises(Guard):record(self.c,self.tid,s,bad)
+    def test_poi_cannot_substitute_direct_coupon(self):
+        self.fail(12,lambda d:d.update(mode="mall_poi",target=d["target"]))
     def test_rank_mixed_scope(self):
         p=pathlib.Path(__file__).resolve().parents[1]/"examples/ranking.mock.json";r=read_json(p);r[1]["scope"]="wrong"
         with self.assertRaises(Guard):rank(r,"2030-01-01","演示范围",20,"2030-01-01T10:00:00+08:00")

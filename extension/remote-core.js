@@ -16,7 +16,7 @@ export function jobOutcome(kind,data){
  if(data.some(p=>p.state==='submitted_unverified'||p.state==='unknown'))return 'unknown';
  return data.every(p=>p.state==='prepared'&&p.ready!==false)?'succeeded':'needs_attention';
 }
-export function sizeSafeResult(data,max=12*1024*1024){
+export function sizeSafeResult(data,max=4*1024*1024){
  const amount=()=>new TextEncoder().encode(JSON.stringify(data)).byteLength;
  if(amount()<=max)return data;
  if(data?.products){for(const p of data.products)if(p.screenshot){delete p.screenshot;p.screenshot_status='超过回传大小，截图未上传；请在本地导出'}}
