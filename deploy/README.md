@@ -61,7 +61,7 @@ bearer_token_env_var = "BLACKLIGHT_OPERATOR_TOKEN"
 - publish_video(device_id, request_id, asset_id, platforms, accounts, mode="prepare", title?, description?, tags?, aiGenerated?, category?, promotion?)：平台枚举 douyin/kuaishou/wechat/bilibili；accounts 必须是每个勾选平台准确账号名。promotion.mode 为 none/product/location，数字ID必须字符串。要实际提交才使用 mode="publish"，仍受本机开关约束；多平台各自记录，成功点击不能直接认定公开视频。
 - get_task_status(job_id)：原单回执及 dispatch_ms / run_ms。queued 等待面板、running 执行中、succeeded 仅指指定只读/填表动作成功、needs_attention 需要人工核对、unknown 表示真实发布或任务结束不确定，failed 表示未执行/失败。unknown 不自动重新提交；核对原平台作品。此 Beta 没有自动准确核验全部四平台公开链接的能力；public_url=null 时不能编造链接。旧版高级区的作品回读需要独立录制并核验。
 
-示例自然语言：「请对 office-chrome 执行昨日成交金额 TOP3，读取详情但不要截图；用 get_task_status 取回原任务。」「使用已暂存的视频，账号必须匹配；先只填抖音，不公开发布。」 
+示例自然语言：「请对 office-chrome 执行昨日成交金额 TOP3，读取详情但不要截图；用 get_task_status 取回原任务。」「使用已暂存的视频，账号必须匹配；先只填抖音，不公开发布。」
 正式生产必须核验商品真实可售期、实际买家成交价、核销限制、正确 SKU/POI、AI 生成声明和真实授权；选品、写脚本及映序生成仍由已有 v0.3 工厂技能完成，MCP 中的固定 RPA 不另外消耗模型 Token。浏览器点击工作不需要 AI，上传/审核耗时仍由平台、网络决定。
 
 ## 4. 安全、断点与边界
