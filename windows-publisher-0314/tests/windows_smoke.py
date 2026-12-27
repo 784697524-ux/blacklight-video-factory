@@ -8,6 +8,7 @@ QA=Path(__file__).resolve().parents[1]/'qa'
 QA.mkdir(exist_ok=True)
 assert sys.platform=='win32'
 real_local=os.environ['LOCALAPPDATA']
+os.environ.setdefault('PLAYWRIGHT_BROWSERS_PATH',str(Path(real_local)/'ms-playwright'))
 home=Path(tempfile.mkdtemp(prefix='Yingxu test 测试 '))
 local=home/'local user data'
 env=dict(os.environ,LOCALAPPDATA=str(local),YX_INSTALL_TEST='1',PYTHONDONTWRITEBYTECODE='1')
@@ -123,6 +124,8 @@ try:
  R.append('Real isolated Chromium extension -> registered native EXE -> Windows named pipe -> local MCP, reconnect and no task replay')
 finally:os.environ['LOCALAPPDATA']=real_local
 
-report=dict(status='passed',os=sys.platform,python=sys.version.split()[0],runtime='embedded Python 3.13.17',version='0.3.14',checks=R,real_platform_posts=0)
+tested={p.relative_to(WIN).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for group in ('native','extension') for p in (WIN/group).iterdir() if p.is_file()}
+tested['Install-Windows.cmd']=hashlib.sha256((WIN/'Install-Windows.cmd').read_bytes()).hexdigest()
+report=dict(status='passed',os=sys.platform,python=sys.version.split()[0],runtime='embedded Python 3.13.17',version='0.3.14',checks=R,real_platform_posts=0,tested_files=tested)
 (QA/'windows-verification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
 print(json.dumps(report,ensure_ascii=True,indent=2))
