@@ -28,7 +28,8 @@ jobs:
       - name: Compile native executable launcher with static CRT
         shell: cmd
         run: |
-          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "YX_VS_ROOT=%%i"
+          call "%YX_VS_ROOT%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
           cl /nologo /O2 /MT /W4 windows-publisher-0314\src\windows\host_launcher.c /Fe:windows-publisher-0314\src\windows\native\host_launcher.exe /link /SUBSYSTEM:WINDOWS /Brepro shell32.lib
       - name: Install test browser only
         shell: pwsh
