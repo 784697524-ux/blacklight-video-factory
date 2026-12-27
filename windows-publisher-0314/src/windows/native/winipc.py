@@ -14,7 +14,9 @@ def secure_root(root):
     root.mkdir(parents=True,exist_ok=True)
     if root.is_symlink() or root.is_junction():raise ValueError('Install directory is redirected')
     current=sid()
-    p=subprocess.run(['icacls',str(root),'/inheritance:r','/grant:r','*'+current+':(OI)(CI)F','/T','/Q'],
+    # Protect the root once. New descendants inherit this user-only ACL.
+    # Applying inheritable-only ACEs directly to files would deny their owner.
+    p=subprocess.run(['icacls',str(root),'/inheritance:r','/grant:r','*'+current+':(OI)(CI)F','/Q'],
                      stdout=subprocess.PIPE,stderr=subprocess.PIPE,creationflags=0x08000000)
     if p.returncode:raise RuntimeError('Cannot protect local publisher directory')
     return current
