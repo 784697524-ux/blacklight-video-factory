@@ -110,7 +110,7 @@ R.append('Upgrade retains extension ID, authentication key and task records')
 
 # A real Chrome-for-Testing process starts the installed native messaging executable.
 # Only an isolated browser profile is used. The extension never receives a post task.
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright,expect
 os.environ['LOCALAPPDATA']=str(local)
 try:
  with sync_playwright() as pw:
@@ -118,7 +118,7 @@ try:
   worker=ctx.service_workers[0] if ctx.service_workers else ctx.wait_for_event('serviceworker')
   assert worker.url.startswith(origin),worker.url
   page=ctx.new_page();page.goto(origin+'panel.html')
-  page.wait_for_function("document.querySelector('#status').textContent.includes('已绑定')",timeout=20000)
+  expect(page.locator('#status')).to_contain_text('已绑定',timeout=20000)
   s=invoke('publication_status');assert s['connected'] and s['version_match'] and s['can_start']
   page.screenshot(path=str(QA/'windows-chrome.png'))
   # Reopening the panel does not cause another task to run.
