@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "映序 · 短视频发布",
+  "description": "本机接收智能体的发布参数，复用 Chrome 登录状态，依次上传、核对并按指令发布，回传作品状态及链接。",
+  "version": "0.3.14",
+  "version_name": "0.3.14",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "scripting",
+    "storage",
+    "sidePanel",
+    "alarms",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "https://creator.douyin.com/*",
+    "https://cp.kuaishou.com/*",
+    "https://channels.weixin.qq.com/*",
+    "https://member.bilibili.com/*"
+  ],
+  "icons": {
+    "128": "icon.png"
+  },
+  "action": {
+    "default_title": "映序 · 短视频发布",
+    "default_icon": "icon.png"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA9JRlvf/A3E2iDQ/8fDQM76Z7CGxRplX5rZJbGV8kpHgr7GnwnDKMTRtBBx339cPRJO7LNHoQ/3XsbaAgcpSsdJoNf28MgY1EgzMGtFnq5f9Oi675q1OhLh/CUOVCZ4YxDJ0EH6gvmqrgtwVwp9gIdQG4+rqKNZBfVBTvI3akmtGONUA5NU/KxO8CM664z8cAegP4W94kaSTm8LmObTvi8TKqF5cxMWnfl78k1I5D+wIBj2mvq8xXWxJ5Gg4xIPGlEAS2v9yiKajEde8GJFb52UL+huUWvaT1WXBTqjK5aLZUby45O6/H1RHoXzl8ktCLurpU7iw27/bqg3nsbCoj4wIDAQAB"
+}

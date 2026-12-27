@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>映序 · 短视频发布</title>
+  <link rel="stylesheet" href="panel.css">
+  <script src="panel.js" defer></script>
+</head>
+<body>
+  <header>
+    <img src="icon.png" width="29" height="29" alt="">
+    <h1>映序 <span>短视频发布</span></h1>
+    <small id="version"></small>
+  </header>
+  <main>
+    <section class="connection" aria-label="本机连接">
+      <div class="row">
+        <h2 id="status" role="status">检查本机连接…</h2>
+        <button id="toggle" type="button" disabled>暂停接单</button>
+      </div>
+      <p id="note" hidden></p>
+      <p id="warning" role="alert" hidden></p>
+      <p class="policy">只在你明确授权发布后，扩展才会按对话指令投稿。暂停接单仅影响新任务。</p>
+    </section>
+    <section id="idle" hidden>
+      <h2>在对话中发起任务</h2>
+      <p>把视频和封面交给智能体，一次说清平台、标题、话题和挂载要求。请在本机 Chrome 登录目标平台。</p>
+      <blockquote>用这条视频和封面，上传到抖音、快手、视频号和 B 站，只填表，先不发布。</blockquote>
+      <p>执行进度和作品链接会显示在这里，也会返回对话。</p>
+    </section>
+    <section id="job" aria-labelledby="title" hidden>
+      <div class="row">
+        <span id="action"></span>
+        <small id="links"></small>
+      </div>
+      <h2 id="title"></h2>
+      <small id="jobId"></small>
+      <ul id="platforms" aria-live="polite"></ul>
+    </section>
+    <footer>本机 RPA · 每 2 秒读取一次本机状态</footer>
+  </main>
+</body>
+</html>

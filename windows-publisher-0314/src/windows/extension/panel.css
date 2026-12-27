@@ -1,0 +1,64 @@
+:root {
+  color-scheme: light;
+  font: 14px/1.55 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #182720;
+  background: #f6f7f8;
+  --muted: #58655e;
+  --violet: #533898;
+  --line: #e2e6e4;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, h3, ul, p { margin: 0 }
+header, h1, .row { display: flex; gap: 9px; align-items: center }
+header {
+  color: #fff; padding: 14px 16px;
+  background: radial-gradient(#ffffff1a 1px, transparent 1px) 0 0/12px 12px,
+              linear-gradient(112deg, #52368b, #221b4a 90%);
+}
+header img { border-radius: 6px }
+h1 { font-size: 18px }
+h1 span { border-left: 1px solid #ffffff50; padding-left: 9px; font-size: 14px; font-weight: 550 }
+#version { margin-left: auto; color: #e3dafa; font-variant-numeric: tabular-nums }
+main { margin: auto; max-width: 620px; padding: 12px; overflow-wrap: anywhere }
+section { margin-bottom: 12px; padding: 15px; border: 1px solid var(--line); background: #fff; border-radius: 16px }
+.row { justify-content: space-between; flex-wrap: wrap }
+h2 { font-size: 16px; line-height: 1.42 }
+h3 { font-size: 14px }
+p { margin-top: 7px; font-size: 13px; color: var(--muted) }
+footer, small, .policy, .facts, .meta { font-size: 12px; color: var(--muted) }
+footer { text-align: center; padding-bottom: 8px }
+.connection { background: linear-gradient(120deg, #fff, #f6f4ff); border-color: #dfdaef }
+#status { display: flex; align-items: center; gap: 9px }
+#status::before {
+  content: ""; display: inline-block; width: 9px; height: 9px;
+  background: var(--dot, #89859b); border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--tint, #efedf3); margin-left: 3px;
+}
+[data-tone="ok"] { --dot: #18845a; --tint: #e3f6ea; --ink: #116844 }
+[data-tone="wait"] { --dot: #bf7d19; --tint: #fff3d9; --ink: #875008 }
+[data-tone="issue"] { --dot: #cb4537; --tint: #ffebe7; --ink: #a73220 }
+#warning { color: #a73220 }
+button, a { font: inherit; font-size: 13px; font-weight: 600; color: var(--violet) }
+button { border-radius: 9px; border: 1px solid #ded5f5; background: white; padding: 6px 11px; cursor: pointer }
+button:hover:enabled { background: #f0eaff }
+button:disabled { opacity: .55; cursor: default }
+:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px }
+blockquote { margin: 14px 0; padding: 12px 14px; background: #f4f1fc; color: #352858; border-radius: 10px }
+#action { font-weight: 650; font-size: 13px; color: var(--violet) }
+#title { margin: 5px 0 2px }
+#jobId, .meta small { font-variant-numeric: tabular-nums; overflow-wrap: anywhere }
+ul { list-style: none; padding: 0 }
+li { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 13px }
+.badge { padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 550;
+  color: var(--ink, #4c378f); background: var(--tint, #f0ebfc) }
+.facts { color: #2c3b34; margin-top: 6px }
+.meta { margin-top: 8px }
+.meta small { min-width: 0; flex: 1 1 110px }
+a { text-underline-offset: 3px }
+@media (max-width: 300px) {
+  main { padding: 8px }
+  section { padding: 12px }
+  header { padding: 12px 10px; flex-wrap: wrap }
+  button { padding: 5px 8px }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "映序本机发布"
+  short_description: "通过映序本机扩展上传、发布和核验四平台短视频，按平台返回真实回执"
+  default_prompt: "用 $yingxu-local-publish 查看本机映序扩展状态，先不要上传或发布。"
