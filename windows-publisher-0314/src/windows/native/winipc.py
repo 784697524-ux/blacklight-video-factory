@@ -96,4 +96,6 @@ def host_lock(path):
 
 def binary_stdio():
     import msvcrt
-    for stream in (sys.stdin,sys.stdout):msvcrt.setmode(stream.fileno(),os.O_BINARY)
+    for stream in (sys.stdin,sys.stdout):
+        msvcrt.setmode(stream.fileno(),os.O_BINARY)
+        stream.reconfigure(encoding='utf-8',newline='\n')

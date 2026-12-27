@@ -86,7 +86,11 @@ try:
  assert first['phase']=='finished' and len(first['receipts'])==4
  assert invoke('publish_video',args)['phase']=='finished'
  assert invoke('publication_status',dict(id=k))['job']['history']==first['history']
+ fallback=subprocess.run([cfg['command']]+cfg['args'][:-1]+['call'],input=json.dumps(dict(name='publication_status',arguments=dict(id=k))).encode('utf-8'),capture_output=True,env=env,timeout=35)
+ assert fallback.returncode==0,fallback.stderr.decode('utf-8','replace')
+ assert json.loads(fallback.stdout)['job']['title']==args['title']
  R.append('Four-platform parameters, chunk streaming, persistent receipts, once-only command and busy-install refusal')
+ R.append('Fallback stdio client preserves UTF-8 Chinese text and newline characters')
  # Only query messages may follow a completed submit. No media transfer or submit replay.
  q=invoke('query_publications',dict(id=k,platforms=['bilibili']))
  msg=recv();assert msg['job']['action']=='query' and msg['job']['platforms']==['bilibili']
