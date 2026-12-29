@@ -110,3 +110,7 @@ v0.6 beta.1 (2026-12-25)
 - python material_download.py --source examples/reference-source.mock.json --output work/fiction-reference.mp4 --check: exit 0; no transfer.
 - python factory.py demo --directory work/handoff-demo: 16 fictitious stages complete; no payment, network or publication.
 - Existing live production checks and historical figures do not establish fresh live account access; this revision is offline/host readiness only.
+
+2026-12-29 cloud native media route (actual sample validated earlier this evening):
+- Native Locator.downloadMedia({timeout:45000}) saved an explicitly nonmusical ocean clip in the actual Dot host, 960x720, 15.233333s, 1,205,759 bytes. Full decode, SHA256 and contact-sheet identity checks passed; bytes identical to prior sample. No raw media or credentials committed. See adapters/native-browser/example-diagnosis.json. OpenCLI Bridge still disconnected; not an OpenCLI success.
+- Repository regression: 60 Python core tests, 10 material module tests, 8 native-host mocked JS tests passed; offline 16-stage demo passed; OpenCLI detail conversion + mock --check passed without network. New helper is offline mock-tested, not separately live-tested as a module.

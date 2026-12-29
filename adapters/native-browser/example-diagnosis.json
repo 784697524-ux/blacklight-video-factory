@@ -1,0 +1,71 @@
+{
+  "date_local": "2026-12-29 23:21 +08:00",
+  "kit": {
+    "sha256": "f61dde61e55616073c245692e1d1d744667d1d8f102f2c549e0d751d146a5cb3",
+    "archive_crc": "pass",
+    "regular_files": 8,
+    "readme_matches_upload": true
+  },
+  "diagnose_py_bridge": {
+    "system": "Linux",
+    "python": "3.12.16",
+    "node": "v24.24.0",
+    "npm": "11.21.3",
+    "opencli": "2.2.0",
+    "curl": "curl 8.14.1 (x86_64-pc-linux-gnu) libcurl/8.14.1 OpenSSL/3.5.10 zlib/1.3.1 ",
+    "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developer",
+    "ffprobe": "ffprobe version 7.1.6-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg develope",
+    "writable": true,
+    "hardlink": true,
+    "module_tests_exit": 0,
+    "bridge": {
+      "daemonRunning": true,
+      "extensionConnected": false,
+      "extensionOutdated": false,
+      "connectivity": false
+    },
+    "detail_help_exit": 0,
+    "doctor_exit": 1
+  },
+  "module_tests": {
+    "passed": 10,
+    "mock_check": "pass; no network"
+  },
+  "browser_host": {
+    "locator_downloadMedia": "function; supported by cloud host",
+    "native_return": "path string",
+    "documented_option": "{timeout:45000} (not timeoutMs)",
+    "source_duration": 15.233333,
+    "downloaded_new_file": true,
+    "route": "native browser Locator.downloadMedia",
+    "rights_scope": "private verification only; no commercial rights asserted",
+    "sample_type": "public natural ocean waves explicitly labeled no BGM"
+  },
+  "failures": [
+    {
+      "step": "OpenCLI doctor --strict",
+      "error": "Browser Bridge extension not connected",
+      "exit": 1
+    },
+    {
+      "step": "first previously opened test page",
+      "error": "Page.getFrameTree timed out, video data loading; one reload did not resolve"
+    }
+  ],
+  "verification": {
+    "sha256": "7f0cea145f07d9d10e8113172572769334d2fb2ea7debf79fca14561b982b33e",
+    "bytes": 1205759,
+    "width": 960,
+    "height": 720,
+    "duration_seconds": 15.233333,
+    "ratio_ok": true,
+    "duration_ok": true,
+    "has_audio": true,
+    "technical_decode": "pass",
+    "visual": "pass: contact sheet at three moments shows same natural ocean waves",
+    "audio_listening": "unknown",
+    "byte_identical_to_prior_sample": true,
+    "source_audio_evidence": "Creator title explicitly 无Bgm原声海浪; byte-identical to previously verified nonmusical original. No new listening claim."
+  },
+  "result": "native route end-to-end passed; OpenCLI browser bridge route not connected"
+}

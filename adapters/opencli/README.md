@@ -13,7 +13,7 @@
 已有固定发布入口时，沿原入口、账号、素材哈希、防重账本和Chrome会话执行。用户指定可用的OpenCLI时不要求先连接映序扩展；其他执行器按用户选择与当前宿主实际约束分别核验。不因更新提示自动升级冻结组件。
 
 ## 使用路线（按宿主实际能力选一种）
-1. **零额外扩展路线（Dot 云浏览器实测）**：使用宿主授权的现有 Chrome/Chromium 页面，来客商品/数据查询按[运营知识](../../docs/operations/douyin-local.md)；创作参考在正常播放页面读取可见播放器的作品 ID、时长、来源，按[素材流程](../../docs/material-download.md)运行下载校验脚本。浏览器由宿主负责，Python 不启动浏览器，也不迁移 cookies。
+1. **首选零额外扩展路线（Dot 云浏览器实测）**：[原生 Locator.downloadMedia 保存路线](../native-browser/README.md) 已于2026-12-29实测端到端通过；无需 OpenCLI。使用宿主授权的现有 Chrome/Chromium 页面，来客商品/数据查询按[运营知识](../../docs/operations/douyin-local.md)；创作参考在正常播放页面读取可见播放器的作品 ID、时长、来源，按[素材流程](../../docs/material-download.md)运行下载校验脚本。浏览器由宿主负责，Python 不启动浏览器，也不迁移 cookies。
 2. **OpenCLI 路线（可选）**：适合宿主有终端、可按官方指引建立自己的 Browser Bridge 的用户。现有环境先检查版本、帮助和连接；新环境确需安装时按上游当前说明及用户授权办理：
    ```bash
    opencli --version
@@ -32,4 +32,4 @@
 4. **MCP 自部署**：希望终端操作者不装 Python/Node 的团队，参考 [START_V06](../../START_V06.md)。这是需要部署服务器及安装现有 Chrome 扩展的可选路线，不等于 OpenCLI，也不宣称所有平台已经真实端到端验收。
 
 ## 自检
-从仓库根运行 `python tools/runtime_doctor.py --mode native` 或 `python tools/runtime_doctor.py --mode opencli`。若 OpenCLI 是自己的 wrapper 路径，使用 `--opencli-path PATH`。命令可用与在线授权是两回事。实际在线自检使用当前版本支持的 `opencli doctor`，其输出保留在私有工作目录，不提交公开仓库。
+从仓库根运行 `python tools/runtime_doctor.py --mode native` 或 `python tools/runtime_doctor.py --mode opencli`。若 OpenCLI 是自己的 wrapper 路径，使用 `--opencli-path PATH`。命令可用与在线授权是两回事。媒体环境可运行 `python3 tools/media_doctor.py --bridge`。实际在线自检使用当前版本支持的 `opencli doctor`，其输出保留在私有工作目录，不提交公开仓库。

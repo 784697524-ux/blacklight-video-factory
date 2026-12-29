@@ -8,7 +8,7 @@
 | 0. 环境 | [运行诊断](../tools/runtime_doctor.py)、[OpenCLI](../adapters/opencli/README.md) | 检查工具，不自动授权、不误报浏览器已连 |
 | 1. 经营数据 / 货盘 | [运营知识](operations/douyin-local.md)、[销售SOP](sales-loop-sop.md)、`factory.py rank` | 实际排名、精确商品 ID、状态、库存/时间；工作日独立核算 |
 | 2. 对标 / 复盘 | [达人逐秒留存](creator-video-retention-sop.md)、宿主浏览器 | 逐秒跳出、真实成交、SKU、可用创意证据 |
-| 3. 素材 | [下载SOP](material-download.md)、`material_download.py` | 真实素材、来源、文件 SHA/画幅/时长及完整解码；视觉检查、授权单独核 |
+| 3. 素材 | [云浏览器原生保存](../adapters/native-browser/README.md)、[下载SOP](material-download.md)、`material_download.py` | 真实素材、来源、文件 SHA/画幅/时长及完整解码；视觉检查、授权单独核 |
 | 4. 导演与生成 | [映序 MCP](MCP.md)、[执行技能](../skill/blacklight-video-factory/SKILL.md) | 脚本、分镜、提示词、媒体角色、正式报价、生成任务 ID |
 | 5. 质检及交付 | `media_qc.py` + 宿主视觉/ASR | 原片、完成版、音画字幕对齐、双封面、标题、话题 |
 | 6. 发布 | 运营知识、`host_bridge.py`、可选 `extension/` + `relay/` | 同 SKU 同账号回查、授权后一次提交、审核/公开回执及链接 |
@@ -17,7 +17,7 @@
 | 历史兼容 | `legacy/`、`START_V06.md`、`deploy/` | 原有项目及可选RPA远程队列，按需使用 |
 
 ## 宿主选择
-- **有受授权浏览器+项目终端**：直接使用本工厂原生路线。Python 3.10+ 状态机，curl/FFmpeg 素材质检。无需额外Chrome扩展。若只有浏览器没有终端，先做只读运营/素材识别，不虚构文件或执行状态。
+- **有受授权浏览器+项目终端**：直接使用本工厂原生路线。Python 3.10+ 状态机；云端优先实际宿主 Locator.downloadMedia，FFmpeg 素材质检，curl 下载器为已核验媒体源的备用路径。无需额外Chrome扩展。若只有浏览器没有终端，先做只读运营/素材识别，不虚构文件或执行状态。
 - **有授权OpenCLI Bridge**：可选复用OpenCLI 的公开作品详情与浏览器能力；并非每个平台有专门CLI。仍需要实际网页登录、商家权限和映序MCP。
 - **希望仅操作前端插件**：现有 Chrome 扩展/自部署MCP 路线见 [START_V06](../START_V06.md)，发布人端无需装终端运行时，但仍需后端及已授权浏览器。区别于无需扩展的宿主路线。
 - 云端与本地账号完全隔离。不同工具的可用性由宿主现场探测，不能以安装源码、历史成功或读取文档等同本次实际执行。

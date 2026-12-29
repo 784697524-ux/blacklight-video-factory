@@ -7,11 +7,15 @@
 | [模块架构](docs/architecture.md) | 按8个模块执行与跨宿主移植 |
 | [抖音本地店铺运营知识](docs/operations/douyin-local.md) | 来客、生意经、货盘、销售排行、逐帧复盘、门店素材、挂券、发布 |
 | [OpenCLI + Chrome](adapters/opencli/README.md) / [抖音团购发布实测](docs/operations/douyin-opencli-publish.md) | 已验证的现有Chrome发布路径、精确商品ID检索、原草稿续办与平台回执 |
-| [参考素材下载](docs/material-download.md) | 已实测的无额外扩展下载、解码和校验脚本 |
+| [参考素材下载](docs/material-download.md) / [云浏览器原生保存](adapters/native-browser/README.md) | 云电脑首选宿主 downloadMedia、环境诊断、真实 MP4 解码和哈希；OpenCLI 备用 |
 | [销售闭环](docs/sales-loop-sop.md) / [映序 MCP](docs/MCP.md) | 策划、审核锁稿、正式报价、单次生成与发布、结果回查 |
 | [v0.6 远程 MCP/RPA](START_V06.md) | 可选：自部署服务与浏览器扩展，不替代宿主路线 |
 
 公开通用版不包含真实商家数据、账号凭据或源视频；不同智能体是否可直接运行以自己的工具、浏览器会话及授权为准。
+
+## 2026-12-29：云电脑原生媒体保存已端到端验收
+
+在已授权 Dot 云浏览器中，`Locator.downloadMedia({timeout:45000})` 实际保存无配乐样片，MP4 落盘、完整解码、SHA256 和抽帧通过。无需额外扩展或 OpenCLI Bridge。若该宿主不支持原生能力，才选择已正常联通的 OpenCLI 或平台允许的保存方式。详见[原生适配](adapters/native-browser/README.md)、[诊断 JSON](adapters/native-browser/example-diagnosis.json)。不同宿主接口需现场核验。
 
 ## 2026-12-29：OpenCLI＋Chrome抖音团购发布已走通
 

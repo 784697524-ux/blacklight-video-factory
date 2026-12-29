@@ -4,6 +4,7 @@
 
 ## 先选择运行模式
 - 默认：宿主已授权 Chrome / 浏览器 + 自己的终端 + 映序 MCP；无需额外扩展。先读 [模块架构](docs/architecture.md)、[抖音本地运营知识](docs/operations/douyin-local.md)。
+- 素材：云电脑优先 [原生媒体保存适配](adapters/native-browser/README.md)，核宿主 `Locator.downloadMedia()` 实际存在，运行 `python3 tools/media_doctor.py --bridge`，MP4落盘、完整解码、SHA256及视觉核验后才算下载成功；无原生能力才选择正常联通的 OpenCLI。
 - 可选：[OpenCLI＋现有Chrome](adapters/opencli/README.md)。2026-12-29已在Windows本人授权会话完成抖音精确团购发布与公开回查，见[实测步骤](docs/operations/douyin-opencli-publish.md)；其他环境仍需现场核桥接与账号。用户已指定可用通道时沿其通道执行。
 - 可选：[v0.6 自部署与 Chrome RPA](START_V06.md)，操作端无需终端，但需部署服务器和安装扩展。
 - 自检：`python tools/runtime_doctor.py --mode native`，仅离线演练则 `--mode offline`；自检不代表已登录。OpenCLI 用户可用 `--mode opencli` 并依上游实际检查 Bridge。
