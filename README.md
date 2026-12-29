@@ -16,6 +16,7 @@
 - AGENTS.md + skill/blacklight-video-factory/SKILL.md：Codex/Dot 可直接遵循的任务入口与阶段
 - factory.py：Python 标准库协调器，SQLite事务、SHA链、排序及筛选、工单状态校验、成本和权限门禁
 - host_bridge.py：输出下一步当前宿主工具调用计划（不偷偷调用在线接口）
+- material_download.py：已在云电脑实测的独立参考素材下载及解码模块（[操作说明](docs/material-download.md)），无需扩展的网页播放器路径，OpenCLI Bridge 云端暂未验证；只处理符合来源/音轨要求的素材。
 - media_qc.py：ffprobe、解码、文件哈希、AI 元数据存在检查；不假装视觉或音色已验收
 - demo.py、examples/、tests/：全虚构16阶段演练、46项测试、样例、真实运行结果
 - docs/：业务SOP、映序/发布接口映射、真实案例复盘、接入契约及排障说明
