@@ -102,3 +102,11 @@ v0.6 beta.1 (2026-12-25)
 - First CI browser run: https://github.com/784697524-ux/blacklight-video-factory/actions/runs/51697326223 ; isolated Chromium mock business fixture: remote MCP Top3 dispatch 1455ms, query run 972ms; four platforms prepare, remote submit permission disabled/enabled, original receipt/duplicate lock; no live account, no real publication. SDK unavailable on CI runner, tested locally.
 - Docker engine and live Alibaba Cloud HTTPS not available here; deployment config parsed and local Python process tested, actual container deployment not claimed.
 - Official Codex/千问办公/豆包 production client connections, live platform selectors and Windows first-install remain deployment acceptance, not verified by simulated fixtures.
+
+2026-12-29 unified handoff smoke test (cloud, no real posting/points):
+- Python 3.12; native doctor exit 0; OpenCLI 2.2.0 local doctor wrapper exit 0 (local checks only, not Browser Bridge connection).
+- python -m unittest discover -s tests -v: 60 tests OK (exit 0).
+- python test_material_download.py -v: 10 tests OK (exit 0).
+- python material_download.py --source examples/reference-source.mock.json --output work/fiction-reference.mp4 --check: exit 0; no transfer.
+- python factory.py demo --directory work/handoff-demo: 16 fictitious stages complete; no payment, network or publication.
+- Existing live production checks and historical figures do not establish fresh live account access; this revision is offline/host readiness only.

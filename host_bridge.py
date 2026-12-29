@@ -15,7 +15,7 @@ def plan(task,events):
         out["instructions"]="在本人已授权来客商品管理精确查ID；保存当前库存、真实头图、售卖时间含时区、规则与门店。先用现有连接器，无连接器则用授权云端浏览器。"
     elif p=="references":
         out["calls"]=[envelope("yingxu_get_case",{"case_id":"<用户指定或已选定案例>","target_duration_s":24})]
-        out["instructions"]="实时检索相关平台原帖和案例，核验可访问性、热度口径、作品时间码、授权素材，评估下单动机；具体指定案例不重选。"
+        out["instructions"]="按 docs/operations/douyin-local.md 逐条复盘生意经高成交达人视频，核验真实成交、逐秒跳出、SKU与参考素材。需要公开作品时，优先已授权现有Chrome；OpenCLI若已获授权并实际联通可按 adapters/opencli/README.md 使用；素材按 docs/material-download.md 获取。否则标记未取得，不猜。非探店场景按真实原帖、案例和目标核验。具体指定案例不重选。"
     elif p=="lock":
         out["calls"]=[envelope("yingxu_local_workflow",{}),envelope("yingxu_director_start",{"model":task["model"],"resolution":task["resolution"],"aspect_ratio":task["ratio"],"duration_s":events["script"]["duration_seconds"],"user_request":"<原始用户请求>","facts":"<已核商品事实>"})]
         out["instructions"]="实际已存在project时恢复现有稿件；本地预检、导入真实素材、review、真实同稿确认后lock。长稿用文件审查，不伪造回执。"

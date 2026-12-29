@@ -11,6 +11,7 @@
 6. 商用素材验证后存原始文件、实际引用片段时码、sha256、店名与 SKU、权利证据；与真实门头、卡面共同进入映序预检。素材缺失不能用其他店或商品冒充。
 
 ## 命令
+输入结构可参考 [虚构 source JSON](../examples/reference-source.mock.json)，仅允许用 `--check` 离线演示，其媒体地址不是真实素材。生产时用私有、已核实证据替换。
 ```bash
 python material_download.py --source work/private/review.json --output work/reference.mp4 --check
 python material_download.py --source work/private/review.json --output work/reference.mp4
