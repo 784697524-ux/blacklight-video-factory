@@ -20,7 +20,7 @@
 - 典型异常：完整复刻要求 source.path 指向合法已入库原片 asset；每个保留维度都要映射项目镜；generation_batches 显式写 model/resolution/ratio/audio。先修这些字段，再以同项目当前修订实际确认报价；没付款前可以修正，付款后不盲重下单。
 
 ## 发布
-优先调用当前 yingxu_prepare_publication/正式发布器实际支持的 Schema，若用户已真实授权则 authorized=true，使用同一文件/账号/精确目标，按照当前回执提交一次。现有宿主若不支持具体挂载，而授权云浏览器能正常访问，按SOP选择正确团购。不要逆向非公开接口、调用未授权服务或绕过平台防护。官方开放API是否等同创作者网页全部业务能力，以实际权限与接口文档为准。
+发布通道按用户本轮选择和当前实际能力确定。OpenCLI＋本人现有Chrome的抖音精确团购路径已实测，步骤与原草稿恢复见[发布说明](operations/douyin-opencli-publish.md)；映序发布工具、扩展或其他正式发布器按其当前Schema和权限使用，不作为OpenCLI的强制前置条件。已有固定入口时沿该入口、原账号、同一文件及精确目标执行。真实发布授权后登记意图并提交一次，原CLI明确未投稿的填表失败按同草稿证据续办；已点击或结果不明只查原作品。不要逆向非公开接口、调用未授权服务或绕过平台防护。官方开放API是否等同创作者网页全部业务能力，以实际权限与接口文档为准。
 
 ## 工单字段与实际映射
 `factory.py dispatch` 输出的是宿主调用计划。真实 quote 对象中 media 的 SHA 可来自入库回执及 director_order.reference_sha256；同项 roles 对应一致。实际 remote fields与标准receipt可能不同，宿主做一层只读归一化然后保存；不修改原始回执内容以迎合校验。记录在事件中的 proof/evidence 指向自己真实受控证据，不包含访问令牌、短期签名URL。

@@ -1,0 +1,4 @@
+interface:
+  display_name: "黑灯工厂"
+  short_description: "复盘销售与选品，制作短视频脚本、分镜及成片，验收后按授权发布"
+  default_prompt: "使用 $blacklight-video-factory 复盘近7天的经营数据，提出下一条短视频方向。"

@@ -6,12 +6,18 @@
 |---|---|
 | [模块架构](docs/architecture.md) | 按8个模块执行与跨宿主移植 |
 | [抖音本地店铺运营知识](docs/operations/douyin-local.md) | 来客、生意经、货盘、销售排行、逐帧复盘、门店素材、挂券、发布 |
-| [OpenCLI + Chrome](adapters/opencli/README.md) | 上游开源仓库链接、安装/桥接和原生浏览器路线 |
+| [OpenCLI + Chrome](adapters/opencli/README.md) / [抖音团购发布实测](docs/operations/douyin-opencli-publish.md) | 已验证的现有Chrome发布路径、精确商品ID检索、原草稿续办与平台回执 |
 | [参考素材下载](docs/material-download.md) | 已实测的无额外扩展下载、解码和校验脚本 |
 | [销售闭环](docs/sales-loop-sop.md) / [映序 MCP](docs/MCP.md) | 策划、审核锁稿、正式报价、单次生成与发布、结果回查 |
 | [v0.6 远程 MCP/RPA](START_V06.md) | 可选：自部署服务与浏览器扩展，不替代宿主路线 |
 
 公开通用版不包含真实商家数据、账号凭据或源视频；不同智能体是否可直接运行以自己的工具、浏览器会话及授权为准。
+
+## 2026-12-29：OpenCLI＋Chrome抖音团购发布已走通
+
+Windows环境下，已通过官方Python发布CLI＋OpenCLI复用本人现有Chrome，完成字幕成片上传、指定3:4封面、标题话题、AI声明、精确团购商品挂载、单次投稿及公开作品核验。团购按**完整商品ID搜索，等待约1秒并检查真实结果，再选择商品、填写推广标题、添加**。这次原CLI选品失败后，在同一原草稿中用OpenCLI完成了商品填写，再提交一次；完整过程见[操作与恢复说明](docs/operations/douyin-opencli-publish.md)。
+
+实测通道名称是OpenCLI。已有固定发布入口继续使用原入口及账本；用户指定可用的OpenCLI时不强制改走映序扩展。技能显示名称为「黑灯工厂」。本次实测不扩大为其他商家、平台、云电脑或所有自动化分支已验收。
 
 ---
 

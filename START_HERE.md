@@ -4,7 +4,7 @@
 
 ## 先选择运行模式
 - 默认：宿主已授权 Chrome / 浏览器 + 自己的终端 + 映序 MCP；无需额外扩展。先读 [模块架构](docs/architecture.md)、[抖音本地运营知识](docs/operations/douyin-local.md)。
-- 可选：[OpenCLI](adapters/opencli/README.md)（上游开源、用户自己的授权桥接），云电脑 CLI 命令可用但 Bridge 尚未联通验证；店铺后台仍优先实际网页路径。
+- 可选：[OpenCLI＋现有Chrome](adapters/opencli/README.md)。2026-12-29已在Windows本人授权会话完成抖音精确团购发布与公开回查，见[实测步骤](docs/operations/douyin-opencli-publish.md)；其他环境仍需现场核桥接与账号。用户已指定可用通道时沿其通道执行。
 - 可选：[v0.6 自部署与 Chrome RPA](START_V06.md)，操作端无需终端，但需部署服务器和安装扩展。
 - 自检：`python tools/runtime_doctor.py --mode native`，仅离线演练则 `--mode offline`；自检不代表已登录。OpenCLI 用户可用 `--mode opencli` 并依上游实际检查 Bridge。
 
@@ -17,7 +17,7 @@
    python test_material_download.py -v
    ```
    demo 是虚构商家、商品、报价和链接，不会生成真实视频，不会耗积分，不会公开发布。
-3. 在自己的 Codex/Dot 新开任务，上传 ZIP 并让它解压阅读本文件、README、AGENTS.md、skill/blacklight-video-factory/SKILL.md；推荐把解压目录放在自己的持久工作区。若宿主支持安装个人技能，按宿主当前技能安装方式使用本目录内的 SKILL.md 并保持工程根目录可访问。无需把别人的浏览器、Cookie、MCP Key 移过去。
+3. 在自己的 Codex/Dot 新开任务，上传 ZIP 并让它解压阅读本文件、README、AGENTS.md、skill/blacklight-video-factory/SKILL.md；推荐把解压目录放在自己的持久工作区。若宿主支持安装个人技能，按宿主当前技能安装方式使用本目录内的 SKILL.md，并保留 agents/openai.yaml 中的「黑灯工厂」中文显示名，保持工程根目录可访问。无需把别人的浏览器、Cookie、MCP Key 移过去。
 4. 复制 `config.example.json` 为自己本地的 `config.json`，填写实际商家账号、报告范围、生成模型、视频目标、批次/积分上限、是否明确授权公开发布。**配置值是工作意图，不代替扣费或发布审批。**
 5. 接入自己的抖音来客、生意经、抖音创作者中心及映序导演 MCP。优先官方连接器/已安装插件，必要时使用自己的授权云端浏览器，登录由账号所有者完成。先读[真实运营路径](docs/operations/douyin-local.md)和[素材获取](docs/material-download.md)，再读映序当前 models/local_workflow，不假定版本固定，不共享账号密码。
 
