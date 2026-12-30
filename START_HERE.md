@@ -9,6 +9,8 @@
 - 可选：[v0.6 自部署与 Chrome RPA](START_V06.md)，操作端无需终端，但需部署服务器和安装扩展。
 - 自检：`python tools/runtime_doctor.py --mode native`，仅离线演练则 `--mode offline`；自检不代表已登录。OpenCLI 用户可用 `--mode opencli` 并依上游实际检查 Bridge。
 
+- 短剧投放（含角色、分批成片与旧封面修改）：读 [云端短剧投放 SOP](docs/operations/cloud-short-drama-sop.md)，用 `python tools/short_drama_gate.py work/private/receipt.json` 检查已核实回执；不把待审封面当审核通过。
+
 ## 五分钟启动
 1. 解压整个目录；保留文件结构。Python 3.10+（Windows 可用 `py -3`）即可做离线演练，无需账号、网络或 pip。
 2. 在解压目录运行：

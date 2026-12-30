@@ -13,6 +13,10 @@
 
 公开通用版不包含真实商家数据、账号凭据或源视频；不同智能体是否可直接运行以自己的工具、浏览器会话及授权为准。
 
+## 2026-12-30：云端短剧投放与封面返修
+
+新增[完整短剧投放 SOP](docs/operations/cloud-short-drama-sop.md)：精确商品、授权素材、HappyWan 1080P 分批、零积分剪辑修复、音画字幕验收、真实卡面尾卡、团购商品 ID 精确挂载、原作品 3:4 封面修改及独立审核回查。新增只读回执一致性工具 `python tools/short_drama_gate.py work/private/receipt.json`，不自动生成、投稿或修改平台内容。
+
 ## 2026-12-29：云电脑原生媒体保存已端到端验收
 
 在已授权 Dot 云浏览器中，`Locator.downloadMedia({timeout:45000})` 实际保存无配乐样片，MP4 落盘、完整解码、SHA256 和抽帧通过。无需额外扩展或 OpenCLI Bridge。若该宿主不支持原生能力，才选择已正常联通的 OpenCLI 或平台允许的保存方式。详见[原生适配](adapters/native-browser/README.md)、[诊断 JSON](adapters/native-browser/example-diagnosis.json)。不同宿主接口需现场核验。

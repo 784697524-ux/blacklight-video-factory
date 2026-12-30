@@ -114,3 +114,39 @@ v0.6 beta.1 (2026-12-25)
 2026-12-29 cloud native media route (actual sample validated earlier this evening):
 - Native Locator.downloadMedia({timeout:45000}) saved an explicitly nonmusical ocean clip in the actual Dot host, 960x720, 15.233333s, 1,205,759 bytes. Full decode, SHA256 and contact-sheet identity checks passed; bytes identical to prior sample. No raw media or credentials committed. See adapters/native-browser/example-diagnosis.json. OpenCLI Bridge still disconnected; not an OpenCLI success.
 - Repository regression: 60 Python core tests, 10 material module tests, 8 native-host mocked JS tests passed; offline 16-stage demo passed; OpenCLI detail conversion + mock --check passed without network. New helper is offline mock-tested, not separately live-tested as a module.
+
+2026-12-30 incremental offline check (new code executed in memory):
+test_cover_approval_requires_thumbnail (test_short_drama_gate.DramaGateTests.test_cover_approval_requires_thumbnail) ... ok
+test_cover_edit_different_work (test_short_drama_gate.DramaGateTests.test_cover_edit_different_work) ... ok
+test_cover_wrong_ratio (test_short_drama_gate.DramaGateTests.test_cover_wrong_ratio) ... ok
+test_cut_duration_mismatch (test_short_drama_gate.DramaGateTests.test_cut_duration_mismatch) ... ok
+test_inf_fps_rejected (test_short_drama_gate.DramaGateTests.test_inf_fps_rejected) ... ok
+test_missing_visual_review (test_short_drama_gate.DramaGateTests.test_missing_visual_review) ... ok
+test_numeric_sku_rejected (test_short_drama_gate.DramaGateTests.test_numeric_sku_rejected) ... ok
+test_pending_publication (test_short_drama_gate.DramaGateTests.test_pending_publication) ... ok
+test_poi_not_product (test_short_drama_gate.DramaGateTests.test_poi_not_product) ... ok
+test_short_tail (test_short_drama_gate.DramaGateTests.test_short_tail) ... ok
+test_verified_public_cover_pending (test_short_drama_gate.DramaGateTests.test_verified_public_cover_pending) ... ok
+test_wrong_link (test_short_drama_gate.DramaGateTests.test_wrong_link) ... ok
+test_wrong_product_id (test_short_drama_gate.DramaGateTests.test_wrong_product_id) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.004s
+
+OK
+CLI stdin valid exit 0 {
+  "passed": true,
+  "errors": [],
+  "cover_pending": true
+}
+
+CLI stdin invalid exit 2 {
+  "passed": false,
+  "errors": [
+    "must use product group-buy anchor, not POI"
+  ],
+  "cover_pending": true
+}
+
+
+Existing full regression suite was not rerun in this change; no live login, charge, publishing or cover edit triggered by these tests.
