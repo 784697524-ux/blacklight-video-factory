@@ -24,3 +24,13 @@
 
 ## 工单字段与实际映射
 `factory.py dispatch` 输出的是宿主调用计划。真实 quote 对象中 media 的 SHA 可来自入库回执及 director_order.reference_sha256；同项 roles 对应一致。实际 remote fields与标准receipt可能不同，宿主做一层只读归一化然后保存；不修改原始回执内容以迎合校验。记录在事件中的 proof/evidence 指向自己真实受控证据，不包含访问令牌、短期签名URL。
+
+## HappyWan 动作深度参考：免费前置兼容检查（2026-12-30）
+- [百炼 HappyWan 官方 API](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) 当前要求参考视频平均帧率 24–60 fps（允许 VFR）；MP4/MOV、H.264/H.265，单条 2–45 秒、参考视频总时长不超过 45 秒，单件尺寸和编码等另有约束。实际映序工具版本、接收字段、可用素材数量及报价仍以当前回执为准。
+- 12 fps 动作深度分析版保持原样；不要直接送模。仅对已有合法、无声的深度参考另建兼容文件，重复帧升至 24 fps，不插值、不加速、不把时长翻倍，原始文件不覆盖：
+  ```bash
+  ffmpeg -nostdin -v error -n -i depth-analysis-12fps.mp4 -map 0:v:0 -vf fps=24 -an -c:v libx264 -pix_fmt yuv420p -movflags +faststart depth-happywan-24fps.mp4
+  python media_qc.py depth-happywan-24fps.mp4 --ratio 9:16 --happywan-reference --decode
+  ```
+  `--ratio` 改为实际参考画幅；生成副本后对两个文件各自回读 SHA256、平均帧率、编码、完整解码和视频流时长，时长差应不超过一个目标帧。单文件本地门禁不等于整批模型预检或服务端接受；未知帧率不通过。
+- 在稿件锁定、正式报价及扣费前上传通过检查的兼容副本，绑定**该副本的真实摘要**和回执；12 fps 原素材仅作为分析证据。报价分开核成片时长、实际参考视频秒数与合计积分，不能将帧率翻倍误当作时长/积分翻倍；同一报价确认后单次提交，不自动重试收费任务。如果上次失败，全额退款须从真实回执核验后再处理。
