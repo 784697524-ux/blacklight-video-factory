@@ -11,8 +11,8 @@ Python的状态机是协调器而不是绕过网站的机器人。下面表格�
 | quote_generation | 同稿+真实媒体规格 | 正式 quote、固定价格及期限、条款、实际输入角色及hash |
 | submit_generation | exact quote+真实授权 | 原 job_id、状态；幂等键 |
 | get_generation | exact job_id | 状态、实际扣费、媒体回执与hash；禁止自动新单 |
-| prepare_publish | 最终MP4/海报、账号、精确SKU/POI | 预填状态与已确认身份、未公开 |
-| submit_publish | 真正授权、唯一 intent | 作品编号/平台回执；必须能恢复原投稿 |
+| prepare_publish | 最终MP4/海报、账号、精确SKU/POI | 预填状态与已确认身份、未公开；重开需再核精确商品 |
+| submit_publish | 真正授权、唯一 intent；直挂团购附当下表单回读 | 作品编号/平台回执；必须能恢复原投稿 |
 | get_publication | exact work_id | 公开/审核/失败、作品链接、标题、账号、商品/POI、声明核验 |
 
 生产接入建议：
@@ -21,3 +21,15 @@ Python的状态机是协调器而不是绕过网站的机器人。下面表格�
 3. record/dispatch 由宿主调用。明确未登记账本就不能提交；遇到 crash、超时、未知状态只读恢复原任务。失败终态可记录、核账，重新付费/改版需版权所有和用户新授权。
 4. 批处理靠 rank→为每个 eligible SKU init→每个工单走16阶段，一次完成一个或在单一执行器中有界并发；正式生成可并发查询job，不同时执行同SKU、同作品。若接口支持多批累计预算，扩展独立子批次表，不把多批回执压成一个。
 5. 自动化运营可配置日程，但默认关闭。明确授权后才设事先约定的预算、内容范围、发布渠道及异常阈值；不应为接口无权限或发布失败自动扩权限、代付费或永久监测。
+
+
+### 直挂团购的发布意图回执（新增）
+
+仅对 `mode=direct_coupon` 的新 `publication_intent`，必须提供 `coupon_readback` 对象：
+
+- `source: "live_form"`、`anchor_type: "groupbuy"`；
+- 实际显示的 `account`、当前选中 `product_id`（完整数字字符串）、`product_name`、`price` 与本单当前核验详情一致；
+- `last_context_change_at`：实际创建、重开、切换账号、恢复/重建或变更当前表单选择的最后时刻；`observed_at`：实际回读时刻，须不早于它及用户最终发布授权，距 `intent_at` 不超过2分钟（这是本工厂保守时限，不是平台规则）；
+- `evidence`：当前实际表单回读证据引用，私有保存。不得用请求参数、历史草稿、搜索结果或旧截图假造。
+
+参见脱敏的 `examples/receipts.mock/14_publication_intent.json`；代码只核已取得证据一致性，宿主须采集真实时间/页面并在点击前保持原页与选择不变。表单重开可修复空挂载而不重传；没有真实发布许可不登记最终提交意图。已有意图且结果不明则继续按旧回执查原单。历史账本不回写、不重提。

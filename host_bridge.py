@@ -37,7 +37,7 @@ def plan(task,events):
         out["instructions"]="再次读取来客精确SKU、状态/库存/时间/价格/核销/门店。变化则中止并请求重新校验，不篡改旧账本。"
     elif p=="publication_intent":
         v=events["publication_approval"];out["calls"]=[{"tool":"user-selected authorized publisher / OpenCLI + Chrome / current official publisher","arguments":{"authorized":True,"verified_account":v["account"],"mode":v["mode"],"target":v["target"],"publish_sha256":v["publish_sha256"]},"execute_by":"host must map to actual current tool schema or existing fixed entry","requires_newly_recorded_intent":True}]
-        out["instructions"]="沿用户本轮指定且实际可用的发布入口、原账号及Chrome会话执行；OpenCLI精确团购步骤见 docs/operations/douyin-opencli-publish.md，不强制改换映序扩展。完整商品ID原生填入真实搜索框，等约1秒并检查实际候选，核ID/价格/门店，填写推广标题并添加。只在新 intent 后提交一次；原草稿明确未投稿时按证据续办，已点击或不明只查原单，拒绝绕过验证码或站点限制。"
+        out["instructions"]="沿用户本轮指定且实际可用的发布入口、原账号及Chrome会话执行；OpenCLI精确团购步骤见 docs/operations/douyin-opencli-publish.md，不强制改换映序扩展。完整商品ID原生填入真实搜索框，等约1秒并检查实际候选，核ID/价格/门店，填写推广标题并添加。暂存离开、重开草稿、换账号或重建发布页后，旧团购选择失效待核；保留已恢复的媒体与封面，只补缺失挂券。用户实际授权发布后、登记 intent 前，从原发布页回读实际账号、团购类型、完整ID、名称和价格，填写 coupon_readback（实际观察时点与最近上下文变化时点；最多2分钟），不可用旧截图、旧回执或搜索候选代替。登记后保持原页；若再次中断/换页，只查原意图及回执，不自行点击。只在新 intent 后提交一次；原草稿明确未投稿时按证据续办，已点击或不明只查原单，拒绝绕过验证码或站点限制。"
     elif p in ("submission","publication_result"):
         out["instructions"]="读取原平台作品/回执，核账号、标题、公开状态、精确商品或正确商场位置、AI声明。已有作品不再提交；审核中不算公开。"
     return out

@@ -183,6 +183,19 @@ def validate(t,r,s,d):
         p=r["publication_approval"];bind(d,p,("account","publish_sha256","mode","target"))
         delta=ts(d["intent_at"])-ts(r["stock_recheck"]["checked_at"]);require(dt.timedelta(0)<=delta<=dt.timedelta(minutes=30),"stock recheck stale")
         if t["mode"]=="sell":live(r["stock_recheck"],ts(d["intent_at"]))
+        if d["mode"]=="direct_coupon":
+            # The draft may retain media and copy but lose the native coupon on reopen.
+            # Only a fresh readback of the selected anchor in the actual form counts.
+            f=d.get("coupon_readback")
+            require(isinstance(f,dict),"missing live coupon readback; reopen invalidates prior selection")
+            fields(f,"source","account","anchor_type","product_id","product_name","price","observed_at","last_context_change_at","evidence")
+            require(f["source"]=="live_form" and f["anchor_type"]=="groupbuy","native group-buy selection not verified in current form")
+            require(f["account"]==p["account"] and f["product_id"]==p["target"],"current form account or exact coupon mismatch")
+            stock=r["stock_recheck"]
+            require(f["product_name"]==stock["name"] and money(f["price"])==money(stock["price"]),"current form coupon name or price mismatch")
+            observed=ts(f["observed_at"]);changed=ts(f["last_context_change_at"]);intent=ts(d["intent_at"])
+            require(changed<=observed and ts(p["approved_at"])<=observed<=intent,"coupon readback predates context change or final approval")
+            require(intent-observed<=dt.timedelta(minutes=2),"coupon readback stale; inspect current form again")
     elif s=="submission":
         fields(d,"work_id","account","publish_sha256","evidence");bind(d,r["publication_intent"],("account","publish_sha256"))
         require(product_id(d["work_id"]),"work ID not exact digit string")
@@ -207,7 +220,7 @@ def next_step(t,r):
     if "generation_result" in r and r["generation_result"]["status"]=="failed":return {"phase":"terminal","action":"report provider failure; do not auto-retry"}
     if len(r)==len(PHASES):return {"phase":"complete","url":r["publication_result"]["url"]}
     s=PHASES[len(r)]
-    action={"generation_approval":"obtain explicit approval of exact quote and terms","generation_intent":"persist intent then submit exactly once if newly created","job":"reconcile original quote: record exact returned job; no blind resubmit","generation_result":"poll original job_id only; deliver result","publication_approval":"obtain actual publication consent; direct coupon preferred","publication_intent":"persist intent then submit once only if newly created","submission":"reconcile original submission; no blind re-publish","publication_result":"verify public URL/account/coupon; wait if reviewing"}.get(s,"perform this phase and record actual evidence")
+    action={"generation_approval":"obtain explicit approval of exact quote and terms","generation_intent":"persist intent then submit exactly once if newly created","job":"reconcile original quote: record exact returned job; no blind resubmit","generation_result":"poll original job_id only; deliver result","publication_approval":"obtain actual publication consent; direct coupon preferred","publication_intent":"verify the current form after every reopen; record fresh exact coupon readback then persist intent and submit once only if newly created","submission":"reconcile original submission; no blind re-publish","publication_result":"verify public URL/account/coupon; wait if reviewing"}.get(s,"perform this phase and record actual evidence")
     return {"phase":s,"action":action}
 def rank(rows,date,scope,top,at,min_days=0,exclude=()):
     require(type(top) is int and top>0 and type(min_days) is int and min_days>=0,"invalid filter");require(isinstance(rows,list),"ranking must be list")

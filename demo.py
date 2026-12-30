@@ -25,7 +25,7 @@ def fixture():
         ("qa",d(raw_sha256=V,publish_sha256=P,cover_vertical_sha256=sha("mock vertical"),cover_horizontal_sha256=sha("mock horizontal"),duration_seconds=24,title="演示标题",description="虚构案例 非真实商品",hashtags=["演示"],checks={k:"pass" for k in ("price","extra_fee","product","rules","cover_safe_zone","decode","copyright","audio","motion")},ai_disclosed=True,evidence="MOCK_ONLY")),
         ("stock_recheck",{**p,"checked_at":"2030-01-01T10:10:00+08:00"}),
         ("publication_approval",d(approved=True,approval_ref="MOCK_ONLY",account=ACCOUNT,publish_sha256=P,mode="direct_coupon",target=PID,paid_traffic=False,approved_at="2030-01-01T10:11:00+08:00")),
-        ("publication_intent",d(account=ACCOUNT,publish_sha256=P,mode="direct_coupon",target=PID,intent_at="2030-01-01T10:12:00+08:00",duplicate_check_evidence="MOCK_ONLY")),
+        ("publication_intent",d(account=ACCOUNT,publish_sha256=P,mode="direct_coupon",target=PID,intent_at="2030-01-01T10:12:00+08:00",duplicate_check_evidence="MOCK_ONLY",coupon_readback={"source":"live_form","account":ACCOUNT,"anchor_type":"groupbuy","product_id":PID,"product_name":p["name"],"price":p["price"],"observed_at":"2030-01-01T10:11:40+08:00","last_context_change_at":"2030-01-01T10:11:30+08:00","evidence":"MOCK_ONLY"})),
         ("submission",d(work_id="7999999999999999999",account=ACCOUNT,publish_sha256=P,evidence="MOCK_ONLY")),
         ("publication_result",d(work_id="7999999999999999999",account=ACCOUNT,title="演示标题",url="https://www.douyin.com/video/7999999999999999999",status="public",mode="direct_coupon",target=PID,ai_disclosed=True,evidence="MOCK_ONLY"))
     ]

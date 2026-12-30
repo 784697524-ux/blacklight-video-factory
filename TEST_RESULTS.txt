@@ -150,3 +150,8 @@ CLI stdin invalid exit 2 {
 
 
 Existing full regression suite was not rerun in this change; no live login, charge, publishing or cover edit triggered by these tests.
+
+2026-12-30 draft recovery guard (offline regression):
+- Observed one live saved-draft reopening retained video, copy, both covers, and AI disclosure but cleared the native coupon selection. Generic finding only; no live evidence or merchant identifiers committed.
+- New direct-coupon intent requires current selected coupon/account, full name/price/ID and live observation after final approval and last context change, within two minutes of intent recording. No draft saved marker or search candidate may substitute.
+- 92 Python core tests (11 new tests, including lost coupon with restored media followed by reattachment), 10 material tests, 8 native-browser mocked tests passed. Fictitious 16-stage demo passed. No live account changes, upload, payment or publishing triggered by tests.
