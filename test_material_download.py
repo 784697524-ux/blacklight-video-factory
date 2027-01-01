@@ -17,10 +17,8 @@ class Validation(unittest.TestCase):
     def invalid(self, **kwargs):
         with self.assertRaises((ValueError, KeyError, TypeError)):
             m.validate(dict(base(), **kwargs))
-    def test_unknown_audio(self):
-        self.invalid(audio_review="unknown")
-    def test_missing_evidence(self):
-        self.invalid(audio_evidence="")
+    def test_audio_review_is_not_a_download_gate(self):
+        self.assertEqual(m.validate(dict(base(), audio_review="unknown", audio_evidence="")), 15)
     def test_production_gate(self):
         self.invalid(purpose="authorized_production")
         self.assertEqual(m.validate(dict(base(), purpose="authorized_production", rights_evidence="synthetic fixture owner")),15)

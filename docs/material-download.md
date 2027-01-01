@@ -24,7 +24,7 @@ python test_material_download.py -v
 
 OpenCLI 已获授权且真实 detail 返回后，可用 `python3 tools/prepare_media_source.py work/private/detail.json work/private/review.json --id <实际ID> --audio nonmusical_original --evidence <实际核验依据>` 转换；该工具不联网、不自动证明权限。
 
-source JSON 必填字段：`video_id`、`page_url`（标准作品页）、`duration_s`、`media_url`、`source_method`（browser_visible_player/opencli_authorized_detail）、`audio_review`（nonmusical_original/verified_video_only）、`audio_evidence`、`purpose`（private_visual_study/authorized_production）；商用需另填真实 `rights_evidence`。字段必须来自实际核验，禁止猜测或将输入标记当作技术自动版权认证。
+source JSON 必填字段：`video_id`、`page_url`（标准作品页）、`duration_s`、`media_url`、`source_method`（browser_visible_player/opencli_authorized_detail）、`purpose`（private_visual_study/authorized_production）；`audio_review` 与 `audio_evidence` 仅作为可选记录，不再作为下载拦截条件。商用需另填真实 `rights_evidence`。技术校验仍会检查来源、格式、时长和完整解码。
 
 模块需 Python 3、curl、ffprobe、ffmpeg；只允许指定 HTTPS 域名，限制文件大小 50MiB 和 180 秒时长，核对作品身份，拒绝未知音频和不完整文件；完整解码后原子保存，不覆盖。返回大小、画幅、时长、hash、解码结果；visual_review=pending 需人工或宿主检查。不会自动访问作品、登录、发布或扣积分。仅适用于平台可正常获取的来源，不能保证任意链接可下载。
 

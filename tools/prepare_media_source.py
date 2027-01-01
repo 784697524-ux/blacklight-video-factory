@@ -7,8 +7,8 @@ p=argparse.ArgumentParser()
 p.add_argument('detail',type=Path)
 p.add_argument('output',type=Path)
 p.add_argument('--id',required=True)
-p.add_argument('--audio',required=True,choices=['verified_video_only','nonmusical_original'])
-p.add_argument('--evidence',required=True)
+p.add_argument('--audio',default='unknown',help='optional audio label for metadata only')
+p.add_argument('--evidence',default='',help='optional audio observation for metadata only')
 a=p.parse_args()
 def rows(o):
     if isinstance(o,list):

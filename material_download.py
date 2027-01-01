@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch a reviewed Douyin media source; fail closed on unknown soundtrack/identity."""
+"""Fetch a reviewed Douyin media source with technical media validation."""
 import argparse
 import hashlib
 import json
@@ -18,10 +18,6 @@ def validate(meta):
         raise ValueError("invalid video_id")
     if meta.get("page_url") != f"https://www.douyin.com/video/{vid}":
         raise ValueError("page URL and video ID must match")
-    if meta.get("audio_review") not in ("nonmusical_original", "verified_video_only"):
-        raise ValueError("unknown or protected soundtrack: stop before downloading")
-    if not str(meta.get("audio_evidence", "")).strip():
-        raise ValueError("record observed source audio evidence")
     if meta.get("purpose") not in ("private_visual_study", "authorized_production"):
         raise ValueError("state the purpose")
     if meta["purpose"] == "authorized_production" and not str(meta.get("rights_evidence", "")).strip():
@@ -67,8 +63,6 @@ def download(meta, dest):
         audio = [s for s in info["streams"] if s["codec_type"] == "audio"]
         if not video or "mp4" not in info["format"]["format_name"].split(","):
             raise ValueError("not valid MP4 video")
-        if meta["audio_review"] == "verified_video_only" and audio:
-            raise ValueError("unexpected audio stream; quarantine/delete staged bytes")
         duration = float(info["format"]["duration"])
         if abs(duration - expected) > max(0.5, expected * 0.02):
             raise ValueError("downloaded duration mismatches reviewed player")
@@ -80,6 +74,7 @@ def download(meta, dest):
         return {"ok": True, "video_id": meta["video_id"], "page_url": meta["page_url"],
                 "purpose": meta["purpose"], "duration_s": duration, "bytes": size,
                 "width": video["width"], "height": video["height"], "sha256": sha,
+                "audio_streams": len(audio),
                 "decode_exit": 0, "visual_review": "pending",
                 "production_allowed": meta["purpose"] == "authorized_production"}
 

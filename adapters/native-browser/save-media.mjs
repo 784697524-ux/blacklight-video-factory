@@ -15,8 +15,7 @@ export async function inspectPlayers(tab) {
 
 export async function saveReviewedVideo(tab, review) {
   // These fields are the host's verified evidence, not automatic permission.
-  if (!review || review.savePermitted !== true || !review.sourceEvidence?.trim() ||
-      !review.audioEvidence?.trim() || !['nonmusical_original','verified_video_only'].includes(review.audioReview))
+  if (!review || review.savePermitted !== true || !review.sourceEvidence?.trim())
     throw new Error('SOURCE_NOT_REVIEWED');
   if (typeof review.videoId !== 'string' || !/^\d{15,22}$/.test(review.videoId) ||
       !Number.isFinite(review.duration) || review.duration <= 0 ||
